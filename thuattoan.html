@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Cấu Trúc Dữ Liệu & Giải Thuật - Các Thuật Toán Cơ Bản</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm 12mm;
+            background-color: #f8fafc;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #1e293b;
+            line-height: 1.5;
+            font-size: 10.5pt;
+        }
+
+        .header {
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 24px 20px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0 0 8px 0;
+            font-size: 20pt;
+            letter-spacing: -0.5px;
+            color: #38bdf8;
+        }
+
+        .header p {
+            margin: 0;
+            font-size: 11pt;
+            color: #94a3b8;
+        }
+
+        .section-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+            page-break-inside: avoid;
+        }
+
+        .section-title {
+            color: #0369a1;
+            font-size: 14pt;
+            margin-top: 0;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #38bdf8;
+            display: flex;
+            align-items: center;
+        }
+
+        .problem-box {
+            background-color: #f0f9ff;
+            border-left: 4px solid #0284c7;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .problem-box h4 {
+            margin: 0 0 4px 0;
+            color: #0369a1;
+            font-size: 11pt;
+        }
+
+        .problem-box p {
+            margin: 0;
+            font-size: 10pt;
+        }
+
+        .io-grid {
+            display: table;
+            width: 100%;
+            margin-bottom: 14px;
+            background: #f8fafc;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .io-row {
+            display: table-row;
+        }
+
+        .io-cell {
+            display: table-cell;
+            padding: 8px 12px;
+            font-size: 9.5pt;
+        }
+
+        .io-cell strong {
+            color: #334155;
+        }
+
+        .algorithm-steps {
+            background: #fafafa;
+            border: 1px solid #f1f5f9;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+        }
+
+        .algorithm-steps h4 {
+            margin: 0 0 8px 0;
+            color: #334155;
+            font-size: 10.5pt;
+        }
+
+        .algorithm-steps ol, .algorithm-steps ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .algorithm-steps li {
+            margin-bottom: 4px;
+            font-size: 9.5pt;
+        }
+
+        .code-block {
+            background-color: #1e293b;
+            color: #f8fafc;
+            padding: 12px 14px;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 8.5pt;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            margin-bottom: 14px;
+            overflow-x: auto;
+        }
+
+        .sim-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            font-size: 9pt;
+        }
+
+        .sim-table th {
+            background-color: #0f172a;
+            color: #ffffff;
+            text-align: left;
+            padding: 6px 10px;
+            font-weight: 600;
+        }
+
+        .sim-table td {
+            padding: 6px 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .sim-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .array-display {
+            display: inline-block;
+            font-family: monospace;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .highlight-res {
+            background: #dcfce7;
+            color: #166534;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 9.5pt;
+        }
+    </style>
+</head>
+<body>
+ <!-- Sidebar Navigation -->
+    <aside id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" style="display:inline-block; margin-bottom:15px; color:#38bdf8; text-decoration:none; font-size:0.9rem; font-weight:bold;">&larr; Về Menu Chính</a>
+            </div>
+        <ul class="nav-list" id="navList">
+            <!-- Nav Items generated dynamically via JS -->
+        </ul>
+    </aside>
+
+    <div class="header">
+        <h1>CẤU TRÚC DỮ LIỆU & GIẢI THUẬT</h1>
+        <p>Tổng hợp các giải thuật tìm kiếm, tính toán và xử lý mảng cơ bản</p>
+    </div>
+
+    <!-- 1. Tim so lon nhat -->
+    <div class="section-card">
+        <h2 class="section-title">1. Giải thuật tìm số lớn nhất trong dãy</h2>
+        
+        <div class="problem-box">
+            <h4>Bài toán</h4>
+            <p>Cho dãy số: <span class="array-display">5 &nbsp; 8 &nbsp; 2 &nbsp; 10 &nbsp; 6</span>. Hãy tìm số lớn nhất.</p>
+        </div>
+
+        <div class="io-grid">
+            <div class="io-row">
+                <div class="io-cell"><strong>Đầu vào (Input):</strong> Dãy n số nguyên.</div>
+                <div class="io-cell"><strong>Đầu ra (Output):</strong> Giá trị lớn nhất trong dãy.</div>
+            </div>
+        </div>
+
+        <div class="algorithm-steps">
+            <h4>Các bước giải thuật</h4>
+            <ol>
+                <li><strong>Bước 1:</strong> Nhập dãy số gồm n phần tử.</li>
+                <li><strong>Bước 2:</strong> Gán <code>max = a[0]</code>. Coi phần tử đầu tiên là số lớn nhất hiện tại.</li>
+                <li><strong>Bước 3:</strong> Duyệt các phần tử từ <code>a[1]</code> đến <code>a[n-1]</code>. Với mỗi phần tử <code>a[i]</code>:
+                    <ul>
+                        <li>Nếu <code>a[i] > max</code> thì gán <code>max = a[i]</code>.</li>
+                    </ul>
+                </li>
+                <li><strong>Bước 4:</strong> Sau khi duyệt hết dãy, <code>max</code> chính là số lớn nhất.</li>
+                <li><strong>Bước 5:</strong> Xuất <code>max</code>.</li>
+            </ol>
+        </div>
+
+        <div class="algorithm-steps">
+            <h4>Mô phỏng thực hiện</h4>
+            <table class="sim-table">
+                <thead>
+                    <tr>
+                        <th>Bước</th>
+                        <th>Phần tử đang xét</th>
+                        <th>max trước</th>
+                        <th>So sánh</th>
+                        <th>max sau</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Khởi tạo</td><td>5</td><td>—</td><td>—</td><td>5</td></tr>
+                    <tr><td>1</td><td>8</td><td>5</td><td>8 > 5 (Đúng)</td><td>8</td></tr>
+                    <tr><td>2</td><td>2</td><td>8</td><td>2 > 8 (Sai)</td><td>8</td></tr>
+                    <tr><td>3</td><td>10</td><td>8</td><td>10 > 8 (Đúng)</td><td>10</td></tr>
+                    <tr><td>4</td><td>6</td><td>10</td><td>6 > 10 (Sai)</td><td>10</td></tr>
+                </tbody>
+            </table>
+            <div class="highlight-res">Kết quả: Số lớn nhất = 10</div>
+        </div>
+
+        <h4>Mã nguồn C++</h4>
+        <div class="code-block">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a[] = {5, 8, 2, 10, 6};
+    int n = 5;
+
+    // Bước 1: Giả sử phần tử đầu tiên là lớn nhất
+    int max = a[0];
+
+    // Bước 2: Duyệt các phần tử còn lại
+    for (int i = 1; i &lt; n; i++) {
+        // Bước 3: Nếu tìm thấy số lớn hơn
+        if (a[i] &gt; max) {
+            max = a[i];
+        }
+    }
+
+    // Bước 4: Xuất kết quả
+    cout &lt;&lt; "So lon nhat = " &lt;&lt; max;
+
+    return 0;
+}</div>
+    </div>
+
+    <!-- 2. Tim kiem tuyen tinh -->
+    <div class="section-card">
+        <h2 class="section-title">2. Giải thuật tìm kiếm tuyến tính</h2>
+        
+        <div class="problem-box">
+            <h4>Bài toán</h4>
+            <p>Cho dãy: <span class="array-display">12 &nbsp; 5 &nbsp; 8 &nbsp; 20 &nbsp; 7</span>. Tìm số x = 20.</p>
+        </div>
+
+        <div class="io-grid">
+            <div class="io-row">
+                <div class="io-cell"><strong>Đầu vào (Input):</strong> Dãy n phần tử, giá trị cần tìm x.</div>
+                <div class="io-cell"><strong>Đầu ra (Output):</strong> Vị trí của x nếu tìm thấy, hoặc thông báo không tìm thấy.</div>
+            </div>
+        </div>
+
+        <div class="algorithm-steps">
+            <h4>Các bước giải thuật</h4>
+            <ol>
+                <li><strong>Bước 1:</strong> Nhập dãy gồm n phần tử và giá trị x cần tìm.</li>
+                <li><strong>Bước 2:</strong> Đặt <code>i = 0</code>.</li>
+                <li><strong>Bước 3:</strong> Kiểm tra <code>a[i]</code>:
+                    <ul>
+                        <li>Nếu <code>a[i] == x</code> &rarr; Tìm thấy &rarr; Trả về vị trí i.</li>
+                        <li>Nếu <code>a[i] != x</code> &rarr; Tăng i lên 1.</li>
+                    </ul>
+                </li>
+                <li><strong>Bước 4:</strong> Lặp lại Bước 3 cho đến khi tìm thấy x hoặc đã kiểm tra hết dãy.</li>
+                <li><strong>Bước 5:</strong> Nếu tìm thấy &rarr; Xuất vị trí. Nếu không &rarr; Thông báo không tìm thấy.</li>
+            </ol>
+        </div>
+
+        <div class="algorithm-steps">
+            <h4>Mô phỏng thực hiện (Tìm 20)</h4>
+            <p>12 &rarr; 12 != 20 (Chưa thấy)</p>
+            <p>5 &rarr; 5 != 20 (Chưa thấy)</p>
+            <p>8 &rarr; 8 != 20 (Chưa thấy)</p>
+            <p>20 &rarr; 20 == 20 (<strong>Tìm thấy tại vị trí 3</strong>)</p>
+            <div class="highlight-res">Kết quả: Tìm thấy 20 tại vị trí index 3</div>
+        </div>
+
+        <h4>Mã nguồn C++</h4>
+        <div class="code-block">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a[] = {12, 5, 8, 20, 7};
+    int n = 5;
+    int x = 20;
+
+    bool found = false;
+
+    // Duyệt từ đầu đến cuối
+    for (int i = 0; i &lt; n; i++) {
+        // Kiểm tra phần tử hiện tại
+        if (a[i] == x) {
+            cout &lt;&lt; "Tim thay " &lt;&lt; x &lt;&lt; " tai vi tri " &lt;&lt; i;
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        cout &lt;&lt; "Khong tim thay " &lt;&lt; x;
+    }
+
+    return 0;
+}</div>
+    </div>
+
+    <!-- 3. Tinh tong cac phan tu -->
+    <div class="section-card">
+        <h2 class="section-title">3. Giải thuật tính tổng các phần tử</h2>
+        
+        <div class="problem-box">
+            <h4>Bài toán</h4>
+            <p>Cho dãy: <span class="array-display">2 &nbsp; 4 &nbsp; 6 &nbsp; 8 &nbsp; 10</span>. Tính tổng các phần tử.</p>
+        </div>
+
+        <div class="io-grid">
+            <div class="io-row">
+                <div class="io-cell"><strong>Đầu vào (Input):</strong> Dãy n số.</div>
+                <div class="io-cell"><strong>Đầu ra (Output):</strong> Tổng các phần tử trong dãy.</div>
+            </div>
+        </div>
+
+        <div class="algorithm-steps">
+            <h4>Các bước giải thuật</h4>
+            <ol>
+                <li><strong>Bước 1:</strong> Nhập dãy gồm n phần tử.</li>
+                <li><strong>Bước 2:</strong> Khởi tạo <code>sum = 0</code>.</li>
+                <li><strong>Bước 3:</strong> Duyệt từng phần tử <code>a[i]</code>: <code>sum = sum + a[i]</code>.</li>
+                <li><strong>Bước 4:</strong> Sau khi duyệt hết dãy, <code>sum</code> là tổng cần tìm.</li>
+                <li><strong>Bước 5:</strong> Xuất <code>sum</code>.</li>
+            </ol>
+        </div>
+
+        <div class="algorithm-steps">
+            <h4>Mô phỏng thực hiện</h4>
+            <p>Khởi tạo: <code>sum = 0</code></p>
+            <p>Thêm 2: <code>sum = 0 + 2 = 2</code></p>
+            <p>Thêm 4: <code>sum = 2 + 4 = 6</code></p>
+            <p>Thêm 6: <code>sum = 6 + 6 = 12</code></p>
+            <p>Thêm 8: <code>sum = 12 + 8 = 20</code></p>
+            <p>Thêm 10: <code>sum = 20 + 10 = 30</code></p>
+            <div class="highlight-res">Kết quả: Tổng = 30</div>
+        </div>
+
+        <h4>Mã nguồn C++</h4>
+        <div class="code-block">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a[] = {2, 4, 6, 8, 10};
+    int n = 5;
+
+    int sum = 0;
+
+    for (int i = 0; i &lt; n; i++) {
+        sum = sum + a[i];
+    }
+
+    cout &lt;&lt; "Tong = " &lt;&lt; sum;
+
+    return 0;
+}</div>
+    </div>
+
+    <!-- 4. Dem so chan -->
+    <div class="section-card">
+        <h2 class="section-title">4. Giải thuật đếm số chẵn</h2>
+        
+        <div class="problem-box">
+            <h4>Bài toán</h4>
+            <p>Cho dãy: <span class="array-display">3 &nbsp; 8 &nbsp; 5 &nbsp; 10 &nbsp; 12 &nbsp; 7</span>. Đếm xem có bao nhiêu số chẵn.</p>
+        </div>
+
+        <div class="io-grid">
+            <div class="io-row">
+                <div class="io-cell"><strong>Đầu vào (Input):</strong> Dãy n số nguyên.</div>
+                <div class="io-cell"><strong>Đầu ra (Output):</strong> Số lượng phần tử chẵn.</div>
+            </div>
+        </div>
+
+        <div class="algorithm-steps">
+            <h4>Các bước giải thuật</h4>
+            <ol>
+                <li><strong>Bước 1:</strong> Nhập dãy gồm n phần tử.</li>
+                <li><strong>Bước 2:</strong> Khởi tạo <code>count = 0</code>.</li>
+                <li><strong>Bước 3:</strong> Duyệt từng phần tử <code>a[i]</code>. Nếu <code>a[i] chia hết cho 2</code> (<code>a[i] % 2 == 0</code>) thì tăng <code>count</code> lên 1.</li>
+                <li><strong>Bước 4:</strong> Sau khi duyệt hết dãy, <code>count</code> là số lượng số chẵn.</li>
+                <li><strong>Bước 5:</strong> Xuất <code>count</code>.</li>
+            </ol>
+        </div>
+
+        <div class="algorithm-steps">
+            <h4>Mô phỏng thực hiện</h4>
+            <table class="sim-table">
+                <thead>
+                    <tr>
+                        <th>Phần tử</th>
+                        <th>Kiểm tra chẵn/lẻ</th>
+                        <th>Biến count</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>3</td><td>Lẻ</td><td>0</td></tr>
+                    <tr><td>8</td><td>Chẵn (+1)</td><td>1</td></tr>
+                    <tr><td>5</td><td>Lẻ</td><td>1</td></tr>
+                    <tr><td>10</td><td>Chẵn (+1)</td><td>2</td></tr>
+                    <tr><td>12</td><td>Chẵn (+1)</td><td>3</td></tr>
+                    <tr><td>7</td><td>Lẻ</td><td>3</td></tr>
+                </tbody>
+            </table>
+            <div class="highlight-res">Kết quả: Có 3 số chẵn</div>
+        </div>
+
+        <h4>Mã nguồn C++</h4>
+        <div class="code-block">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a[] = {3, 8, 5, 10, 12, 7};
+    int n = 6;
+
+    int count = 0;
+
+    for (int i = 0; i &lt; n; i++) {
+        if (a[i] % 2 == 0) {
+            count++;
+        }
+    }
+
+    cout &lt;&lt; "Co " &lt;&lt; count &lt;&lt; " so chan";
+
+    return 0;
+}</div>
+    </div>
+
+    <!-- 5. Tim Min va Max -->
+    <div class="section-card">
+        <h2 class="section-title">5. Giải thuật tìm cả số nhỏ nhất và lớn nhất</h2>
+        
+        <div class="problem-box">
+            <h4>Bài toán</h4>
+            <p>Cho dãy: <span class="array-display">7 &nbsp; 2 &nbsp; 9 &nbsp; 4 &nbsp; 1 &nbsp; 8</span>. Tìm Min và Max.</p>
+        </div>
+
+        <div class="io-grid">
+            <div class="io-row">
+                <div class="io-cell"><strong>Đầu vào (Input):</strong> Dãy n số.</div>
+                <div class="io-cell"><strong>Đầu ra (Output):</strong> Giá trị nhỏ nhất (Min) và giá trị lớn nhất (Max).</div>
+            </div>
+        </div>
+
+        <div class="algorithm-steps">
+            <h4>Các bước giải thuật</h4>
+            <ol>
+                <li><strong>Bước 1:</strong> Nhập dãy số.</li>
+                <li><strong>Bước 2:</strong> Khởi tạo: <code>min = a[0]</code>, <code>max = a[0]</code>.</li>
+                <li><strong>Bước 3:</strong> Duyệt từ phần tử thứ hai đến cuối dãy:
+                    <ul>
+                        <li>Nếu <code>a[i] < min</code> &rarr; gán <code>min = a[i]</code>.</li>
+                        <li>Nếu <code>a[i] > max</code> &rarr; gán <code>max = a[i]</code>.</li>
+                    </ul>
+                </li>
+                <li><strong>Bước 4:</strong> Xuất <code>min</code> và <code>max</code>.</li>
+            </ol>
+        </div>
+
+        <div class="algorithm-steps">
+            <h4>Mô phỏng thực hiện</h4>
+            <p>Ban đầu: <code>min = 7</code>, <code>max = 7</code></p>
+            <p>Xét 2: <code>2 < 7</code> &rarr; <code>min = 2</code> | <code>2 > 7</code> (Không)</p>
+            <p>Xét 9: <code>9 < 2</code> (Không) | <code>9 > 7</code> &rarr; <code>max = 9</code></p>
+            <p>Xét 4: Không đổi</p>
+            <p>Xét 1: <code>1 < 2</code> &rarr; <code>min = 1</code> | <code>1 > 9</code> (Không)</p>
+            <p>Xét 8: Không đổi</p>
+            <div class="highlight-res">Kết quả: Min = 1, Max = 9</div>
+        </div>
+
+        <h4>Mã nguồn C++</h4>
+        <div class="code-block">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a[] = {7, 2, 9, 4, 1, 8};
+    int n = 6;
+
+    int min = a[0];
+    int max = a[0];
+
+    for (int i = 1; i &lt; n; i++) {
+        if (a[i] &lt; min) {
+            min = a[i];
+        }
+
+        if (a[i] &gt; max) {
+            max = a[i];
+        }
+    }
+
+    cout &lt;&lt; "Min = " &lt;&lt; min &lt;&lt; endl;
+    cout &lt;&lt; "Max = " &lt;&lt; max &lt;&lt; endl;
+
+    return 0;
+}</div>
+    </div>
+
+</body>
+</html>

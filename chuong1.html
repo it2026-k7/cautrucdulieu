@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cấu Trúc Dữ Liệu Và Giải Thuật - Chương 1: Tổng Quan</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --secondary: #0d9488;
+            --bg-main: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --accent: #f59e0b;
+            --code-bg: #1e1e2e;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar Navigation */
+        #sidebar {
+            width: 320px;
+            background: #0f172a;
+            color: #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #1e293b;
+            transition: transform 0.3s ease;
+            z-index: 10;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            background: #1e293b;
+            border-bottom: 1px solid #334155;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.1rem;
+            color: #38bdf8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar-header h1 {
+            font-size: 1.3rem;
+            margin-top: 5px;
+            color: #ffffff;
+        }
+
+        .nav-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px 0;
+            list-style: none;
+        }
+
+        .nav-section-title {
+            padding: 12px 20px 6px 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-item {
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            border-left: 3px solid transparent;
+            transition: all 0.2s ease;
+            color: #cbd5e1;
+        }
+
+        .nav-item:hover {
+            background: #1e293b;
+            color: #ffffff;
+        }
+
+        .nav-item.active {
+            background: #1e293b;
+            color: #38bdf8;
+            border-left-color: #38bdf8;
+            font-weight: 600;
+        }
+
+        /* Main Content Container */
+        #main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Top Bar Header */
+        header {
+            height: 60px;
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .toggle-btn {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--text-main);
+            display: none;
+        }
+
+        .header-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .progress-bar-container {
+            width: 200px;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--primary-light);
+            transition: width 0.3s ease;
+        }
+
+        /* Content Area */
+        #content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .section-card {
+            display: none;
+            width: 100%;
+            max-width: 900px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .section-card.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography & Components inside slides */
+        .slide-badge {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        h2.slide-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+        }
+
+        h3.sub-title {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin: 20px 0 10px 0;
+        }
+
+        p {
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        ul, ol {
+            margin-bottom: 20px;
+            padding-left: 24px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-box {
+            background: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .highlight-box p {
+            margin: 0;
+            color: #166534;
+            font-weight: 500;
+        }
+
+        .warning-box {
+            background: #fffbebfb;
+            border-left: 4px solid #f59e0b;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .warning-box p {
+            margin: 0;
+            color: #b45309;
+        }
+
+        pre, code {
+            font-family: 'Consolas', 'Courier New', monospace;
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background: #f1f5f9;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background: #fafafa;
+        }
+
+        /* Footer Controls */
+        footer {
+            height: 70px;
+            background: #ffffff;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary-light);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            #sidebar {
+                position: absolute;
+                left: -320px;
+                height: 100%;
+            }
+
+            #sidebar.open {
+                transform: translateX(320px);
+            }
+
+            .toggle-btn {
+                display: block;
+            }
+
+            #content {
+                padding: 20px;
+            }
+
+            .section-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" style="display:inline-block; margin-bottom:15px; color:#38bdf8; text-decoration:none; font-size:0.9rem; font-weight:bold;">&larr; Về Menu Chính</a>
+            <h2>Bài Giảng Interactive</h2>
+            <h1>Cấu Trúc Dữ Liệu & Giải Thuật</h1>
+        </div>
+        <ul class="nav-list" id="navList">
+            <!-- Nav Items generated dynamically via JS -->
+        </ul>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div id="main-container">
+        <header>
+            <button class="toggle-btn" id="toggleSidebar">☰</button>
+            <div class="header-title">Chương 1: Tổng quan</div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <span id="slideIndicator" style="font-size: 0.85rem; color: var(--text-muted);">Slide 1 / 30</span>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </div>
+        </header>
+
+        <main id="content">
+
+            <!-- Slide 1 -->
+            <div class="section-card active" data-slide="1" data-title="Trang tiêu đề">
+                <span class="slide-badge">Chương 1</span>
+                <h2 class="slide-title">CẤU TRÚC DỮ LIỆU VÀ GIẢI THUẬT</h2>
+                <h3 class="sub-title">Tổng quan</h3>
+                <p><strong>Nội dung:</strong></p>
+                <ul>
+                    <li>Khái niệm dữ liệu và cấu trúc dữ liệu</li>
+                    <li>Khái niệm giải thuật</li>
+                    <li>Mối quan hệ giữa cấu trúc dữ liệu và giải thuật</li>
+                    <li>Đánh giá giải thuật</li>
+                    <li>Độ phức tạp thời gian và không gian</li>
+                    <li>Một số ví dụ thực tế</li>
+                </ul>
+                <div class="highlight-box">
+                    <p><strong>Mục tiêu:</strong> Hiểu bản chất trước khi học các cấu trúc dữ liệu cụ thể.</p>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="section-card" data-slide="2" data-title="Dữ liệu là gì?">
+                <span class="slide-badge">Phần 1. Dữ liệu và cấu trúc dữ liệu</span>
+                <h2 class="slide-title">Dữ liệu là gì?</h2>
+                <p>Dữ liệu (Data) là những thông tin được máy tính lưu trữ và xử lý.</p>
+                <p><strong>Ví dụ:</strong></p>
+                <ul>
+                    <li>Họ tên: Nguyễn Văn A</li>
+                    <li>Tuổi: 25</li>
+                    <li>Điểm: 8.5</li>
+                    <li>Số căn cước: 012345678901</li>
+                    <li>Danh sách sinh viên</li>
+                    <li>Danh sách giao dịch</li>
+                    <li>Hình ảnh</li>
+                    <li>Video</li>
+                    <li>Văn bản</li>
+                </ul>
+                <h3 class="sub-title">Cách hiểu đơn giản</h3>
+                <p>Dữ liệu là "nguyên liệu" để chương trình xử lý.</p>
+                <p><strong>Ví dụ:</strong></p>
+                <p>Danh sách điểm:</p>
+                <pre>7.5
+8.0
+6.5
+9.0
+5.5</pre>
+                <p>Muốn tìm điểm cao nhất → cần một cách tổ chức và xử lý dữ liệu phù hợp.</p>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="section-card" data-slide="3" data-title="Tại sao phải tổ chức dữ liệu?">
+                <span class="slide-badge">Phần 1. Dữ liệu và cấu trúc dữ liệu</span>
+                <h2 class="slide-title">Tại sao phải tổ chức dữ liệu?</h2>
+                <p>Giả sử có <strong>10 sinh viên</strong> → Việc quản lý khá đơn giản.</p>
+                <p>Nhưng nếu có:</p>
+                <ul>
+                    <li>100.000 sinh viên</li>
+                    <li>10 triệu giao dịch</li>
+                    <li>100 triệu bản ghi</li>
+                </ul>
+                <p>thì vấn đề trở nên khác hoàn toàn.</p>
+                <p>Chúng ta cần:</p>
+                <ul>
+                    <li>Lưu trữ dữ liệu</li>
+                    <li>Tìm kiếm nhanh</li>
+                    <li>Thêm dữ liệu</li>
+                    <li>Xóa dữ liệu</li>
+                    <li>Cập nhật dữ liệu</li>
+                    <li>Sắp xếp dữ liệu</li>
+                    <li>Xử lý dữ liệu hiệu quả</li>
+                </ul>
+                <h3 class="sub-title">Ví dụ: Tìm một sinh viên trong:</h3>
+                <ul>
+                    <li><strong>10 sinh viên:</strong> rất dễ</li>
+                    <li><strong>100.000 sinh viên:</strong> cần phương pháp tốt</li>
+                    <li><strong>10 triệu sinh viên:</strong> cần cấu trúc + giải thuật phù hợp</li>
+                </ul>
+                <div class="highlight-box">
+                    <p><strong>Ý tưởng quan trọng:</strong> Không chỉ cần dữ liệu, mà cần tổ chức dữ liệu một cách hợp lý.</p>
+                </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="section-card" data-slide="4" data-title="Cấu trúc dữ liệu là gì?">
+                <span class="slide-badge">Phần 2. Cấu trúc dữ liệu</span>
+                <h2 class="slide-title">Cấu trúc dữ liệu là gì?</h2>
+                <p>Cấu trúc dữ liệu (Data Structure) là cách tổ chức, lưu trữ dữ liệu trong máy tính để dữ liệu có thể được sử dụng hiệu quả.</p>
+                <p>Có thể hiểu đơn giản:</p>
+                <div class="highlight-box">
+                    <p><strong>Cấu trúc dữ liệu = cách chúng ta sắp xếp dữ liệu.</strong></p>
+                </div>
+                <p>Ví dụ:</p>
+                <pre>Dữ liệu sinh viên
+        ↓
+ ┌───────────────┐
+ │ Danh sách     │
+ │ sinh viên     │
+ └───────────────┘</pre>
+                <p>Có nhiều cách tổ chức:</p>
+                <ul>
+                    <li>Mảng</li>
+                    <li>Danh sách liên kết</li>
+                    <li>Ngăn xếp</li>
+                    <li>Hàng đợi</li>
+                    <li>Cây</li>
+                    <li>Đồ thị</li>
+                    <li>Bảng băm</li>
+                </ul>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="section-card" data-slide="5" data-title="Ví dụ: cùng một dữ liệu, nhiều cách tổ chức">
+                <span class="slide-badge">Phần 2. Cấu trúc dữ liệu</span>
+                <h2 class="slide-title">Ví dụ: cùng một dữ liệu, nhiều cách tổ chức</h2>
+                <p>Danh sách:</p>
+                <pre>10  20  30  40  50</pre>
+                <p>Có thể tổ chức dưới dạng:</p>
+                <p><strong>Mảng</strong></p>
+                <pre>[10][20][30][40][50]</pre>
+                <p><strong>Danh sách liên kết</strong></p>
+                <pre>10 → 20 → 30 → 40 → 50</pre>
+                <p><strong>Cây</strong></p>
+                <pre>        30
+       /       20    40
+    /           10         50</pre>
+                <div class="warning-box">
+                    <p><strong>Câu hỏi:</strong></p>
+                    <ul>
+                        <li>Nếu cần truy cập phần tử thứ 4, cấu trúc nào thuận tiện?</li>
+                        <li>Nếu cần chèn một phần tử vào giữa, cấu trúc nào thuận tiện?</li>
+                    </ul>
+                    <p>→ Đây chính là vấn đề mà môn học sẽ giải quyết.</p>
+                </div>
+            </div>
+
+            <!-- Slide 6 -->
+            <div class="section-card" data-slide="6" data-title="Giải thuật là gì?">
+                <span class="slide-badge">Phần 3. Giải thuật</span>
+                <h2 class="slide-title">Giải thuật là gì?</h2>
+                <p>Giải thuật (Algorithm) là một tập hợp hữu hạn các bước rõ ràng để giải quyết một bài toán.</p>
+                <div class="highlight-box">
+                    <p><strong>Giải thuật = cách giải một bài toán.</strong></p>
+                </div>
+                <p><strong>Ví dụ bài toán:</strong> Tìm số lớn nhất trong danh sách.</p>
+                <p>Dữ liệu: <code>5  8  2  10  6</code></p>
+                <p><strong>Giải thuật:</strong></p>
+                <ol>
+                    <li>Lấy số đầu tiên làm số lớn nhất.</li>
+                    <li>So sánh với số tiếp theo.</li>
+                    <li>Nếu số mới lớn hơn → thay số lớn nhất.</li>
+                    <li>Tiếp tục đến cuối danh sách.</li>
+                    <li>Kết quả là số lớn nhất.</li>
+                </ol>
+                <p><strong>Kết quả:</strong> <code>10</code></p>
+            </div>
+
+            <!-- Slide 7 -->
+            <div class="section-card" data-slide="7" data-title="Giải thuật trong cuộc sống">
+                <span class="slide-badge">Phần 3. Giải thuật</span>
+                <h2 class="slide-title">Giải thuật trong cuộc sống</h2>
+                <p>Giải thuật không chỉ tồn tại trong lập trình.</p>
+                <p><strong>Ví dụ: pha cà phê</strong></p>
+                <ul>
+                    <li>Bước 1: Chuẩn bị cà phê</li>
+                    <li>Bước 2: Đun nước</li>
+                    <li>Bước 3: Cho cà phê vào phin</li>
+                    <li>Bước 4: Rót nước</li>
+                    <li>Bước 5: Chờ cà phê nhỏ giọt</li>
+                    <li>Bước 6: Thêm đường/sữa</li>
+                </ul>
+                <p>Đây cũng là một quy trình có các bước xác định.</p>
+                <h3 class="sub-title">Trong máy tính</h3>
+                <pre>Input
+  ↓
+Xử lý theo các bước
+  ↓
+Output</pre>
+            </div>
+
+            <!-- Slide 8 -->
+            <div class="section-card" data-slide="8" data-title="Một giải thuật tốt cần gì?">
+                <span class="slide-badge">Phần 3. Giải thuật</span>
+                <h2 class="slide-title">Một giải thuật tốt cần gì?</h2>
+                <p>Một giải thuật cần có:</p>
+                <ol>
+                    <li><strong>Tính xác định:</strong> Mỗi bước phải rõ ràng.</li>
+                    <li><strong>Tính hữu hạn:</strong> Phải kết thúc sau một số bước hữu hạn.</li>
+                    <li><strong>Có đầu vào:</strong> Có thể nhận dữ liệu đầu vào.</li>
+                    <li><strong>Có đầu ra:</strong> Tạo ra kết quả.</li>
+                    <li><strong>Tính đúng đắn:</strong> Giải đúng bài toán.</li>
+                    <li><strong>Hiệu quả:</strong> Không sử dụng quá nhiều thời gian và bộ nhớ.</li>
+                </ol>
+                <div class="highlight-box">
+                    <p><strong>Điểm cần nhấn mạnh:</strong> Một giải thuật chạy được chưa chắc là một giải thuật tốt.</p>
+                </div>
+            </div>
+
+            <!-- Slide 9 -->
+            <div class="section-card" data-slide="9" data-title="Cấu trúc dữ liệu và giải thuật">
+                <span class="slide-badge">Phần 4. Mối quan hệ giữa Cấu trúc dữ liệu và Giải thuật</span>
+                <h2 class="slide-title">Cấu trúc dữ liệu và giải thuật</h2>
+                <p>Hai khái niệm này gắn chặt với nhau:</p>
+                <pre>        BÀI TOÁN
+           ↓
+    ┌──────────────┐
+    │ Dữ liệu      │
+    └──────┬───────┘
+           ↓
+  Cấu trúc dữ liệu
+           +
+      Giải thuật
+           ↓
+       Kết quả</pre>
+                <div class="highlight-box">
+                    <p><strong>Có thể nhớ:</strong> Data Structure + Algorithm = Program</p>
+                </div>
+                <ul>
+                    <li>Một cấu trúc dữ liệu tốt nhưng giải thuật không phù hợp → chương trình vẫn có thể chậm.</li>
+                    <li>Một giải thuật tốt nhưng cấu trúc dữ liệu không phù hợp → hiệu quả cũng có thể thấp.</li>
+                </ul>
+            </div>
+
+            <!-- Slide 10 -->
+            <div class="section-card" data-slide="10" data-title="Ví dụ: tìm kiếm sinh viên">
+                <span class="slide-badge">Phần 4. Mối quan hệ giữa Cấu trúc dữ liệu và Giải thuật</span>
+                <h2 class="slide-title">Ví dụ: tìm kiếm sinh viên</h2>
+                <p>Có 1.000.000 sinh viên. Cần tìm sinh viên có mã: <code>SV001235</code></p>
+                <h3 class="sub-title">Cách 1: Tìm tuần tự</h3>
+                <pre>SV000001
+SV000002
+SV000003
+...
+SV001235</pre>
+                <p>Có thể phải kiểm tra hàng nghìn bản ghi.</p>
+
+                <h3 class="sub-title">Cách 2: Dữ liệu được sắp xếp</h3>
+                <p>Có thể sử dụng tìm kiếm nhị phân.</p>
+                <pre>          500.000
+         /            250.000    750.000
+       /                  ...            ...</pre>
+                <p>Số lần tìm kiếm giảm rất mạnh.</p>
+                <div class="highlight-box">
+                    <p><strong>Bài học:</strong> Cách tổ chức dữ liệu ảnh trực tiếp đến hiệu quả của giải thuật.</p>
+                </div>
+            </div>
+
+            <!-- Slide 11 -->
+            <div class="section-card" data-slide="11" data-title="Phân loại cấu trúc dữ liệu">
+                <span class="slide-badge">Phần 5. Phân loại cấu trúc dữ liệu</span>
+                <h2 class="slide-title">Phân loại cấu trúc dữ liệu</h2>
+                <h3 class="sub-title">Cấu trúc dữ liệu tuyến tính</h3>
+                <p>Các phần tử được tổ chức theo một trình tự.</p>
+                <ul>
+                    <li>Mảng</li>
+                    <li>Danh sách liên kết</li>
+                    <li>Stack</li>
+                    <li>Queue</li>
+                </ul>
+                <p>Ví dụ: <code>A → B → C → D → E</code></p>
+
+                <h3 class="sub-title">Cấu trúc dữ liệu phi tuyến</h3>
+                <p>Các phần tử có thể có nhiều mối quan hệ.</p>
+                <ul>
+                    <li>Cây</li>
+                    <li>Đồ thị</li>
+                </ul>
+                <p>Ví dụ:</p>
+                <pre>       A
+      /      B   C
+    /    D   E</pre>
+            </div>
+
+            <!-- Slide 12 -->
+            <div class="section-card" data-slide="12" data-title="Cấu trúc dữ liệu tĩnh và động">
+                <span class="slide-badge">Phần 5. Phân loại cấu trúc dữ liệu</span>
+                <h2 class="slide-title">Cấu trúc dữ liệu tĩnh và động</h2>
+                <h3 class="sub-title">Cấu trúc tĩnh</h3>
+                <p>Kích thước thường được xác định trước.</p>
+                <p>Ví dụ: <code>int a[100];</code> (Có thể chứa tối đa 100 phần tử).</p>
+
+                <h3 class="sub-title">Cấu trúc động</h3>
+                <p>Có thể thay đổi kích thước trong quá trình chạy.</p>
+                <p>Ví dụ: Danh sách liên kết</p>
+                <pre>Khi cần:
+Thêm node → Cấp phát bộ nhớ → Mở rộng cấu trúc</pre>
+
+                <div class="warning-box">
+                    <p><strong>Câu hỏi:</strong> Nếu không biết trước số lượng dữ liệu, nên sử dụng cấu trúc nào?</p>
+                </div>
+            </div>
+
+            <!-- Slide 13 -->
+            <div class="section-card" data-slide="13" data-title="Các thao tác trên cấu trúc dữ liệu">
+                <span class="slide-badge">Phần 6. Các phép toán cơ bản</span>
+                <h2 class="slide-title">Các thao tác trên cấu trúc dữ liệu</h2>
+                <p>Các cấu trúc dữ liệu thường hỗ trợ những thao tác:</p>
+                <ul>
+                    <li><strong>Traverse:</strong> Duyệt</li>
+                    <li><strong>Search:</strong> Tìm kiếm</li>
+                    <li><strong>Insert:</strong> Chèn</li>
+                    <li><strong>Delete:</strong> Xóa</li>
+                    <li><strong>Update:</strong> Cập nhật</li>
+                    <li><strong>Sort:</strong> Sắp xếp</li>
+                    <li><strong>Merge:</strong> Trộn</li>
+                </ul>
+                <p><strong>Ví dụ với danh sách sinh viên:</strong></p>
+                <ul>
+                    <li>Thêm sinh viên</li>
+                    <li>Xóa sinh viên</li>
+                    <li>Tìm sinh viên</li>
+                    <li>Sửa thông tin</li>
+                    <li>Sắp xếp theo điểm</li>
+                </ul>
+            </div>
+
+            <!-- Slide 14 -->
+            <div class="section-card" data-slide="14" data-title="Tại sao phải học nhiều cấu trúc dữ liệu?">
+                <span class="slide-badge">Phần 6. Các phép toán cơ bản</span>
+                <h2 class="slide-title">Tại sao phải học nhiều cấu trúc dữ liệu?</h2>
+                <p>Không có một cấu trúc dữ liệu nào tốt nhất cho mọi bài toán.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nhu cầu</th>
+                            <th>Cấu trúc phù hợp</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Truy cập theo vị trí</td><td>Mảng</td></tr>
+                        <tr><td>Chèn/xóa linh hoạt</td><td>Danh sách liên kết</td></tr>
+                        <tr><td>LIFO</td><td>Stack</td></tr>
+                        <tr><td>FIFO</td><td>Queue</td></tr>
+                        <tr><td>Quan hệ phân cấp</td><td>Tree</td></tr>
+                        <tr><td>Quan hệ mạng</td><td>Graph</td></tr>
+                        <tr><td>Tìm kiếm theo khóa nhanh</td><td>Hash Table</td></tr>
+                    </tbody>
+                </table>
+                <div class="highlight-box">
+                    <p><strong>Thông điệp:</strong> Chọn đúng cấu trúc dữ liệu có thể làm bài toán đơn giản và nhanh hơn rất nhiều.</p>
+                </div>
+            </div>
+
+            <!-- Slide 15 -->
+            <div class="section-card" data-slide="15" data-title="Hai giải thuật cùng cho một kết quả">
+                <span class="slide-badge">Phần 7. Đánh giá giải thuật</span>
+                <h2 class="slide-title">Hai giải thuật cùng cho một kết quả</h2>
+                <p>Giả sử cần tìm số 100 trong danh sách 1 triệu số.</p>
+                <h3 class="sub-title">Giải thuật A</h3>
+                <p>Kiểm tra: <code>1 → 2 → 3 → 4 → ...</code></p>
+                <p>Có thể phải kiểm tra: <strong>1.000.000 lần</strong></p>
+
+                <h3 class="sub-title">Giải thuật B</h3>
+                <p>Mỗi lần chia phạm vi tìm kiếm thành hai.</p>
+                <pre>1.000.000 → 500.000 → 250.000 → 125.000 → ...</pre>
+                <p>Chỉ cần khoảng: <strong>20 lần</strong></p>
+
+                <div class="highlight-box">
+                    <p><strong>Kết luận:</strong> Hai giải thuật đều đúng. Nhưng hiệu quả rất khác nhau.</p>
+                </div>
+            </div>
+
+            <!-- Slide 16 -->
+            <div class="section-card" data-slide="16" data-title="Độ phức tạp của giải thuật">
+                <span class="slide-badge">Phần 8. Độ phức tạp</span>
+                <h2 class="slide-title">Độ phức tạp của giải thuật</h2>
+                <p>Khi đánh giá giải thuật, chúng ta quan tâm chủ yếu:</p>
+                <ol>
+                    <li><strong>Độ phức tạp thời gian:</strong> Giải thuật cần bao nhiêu thời gian khi dữ liệu tăng lên?</li>
+                    <li><strong>Độ phức tạp không gian:</strong> Giải thuật cần bao nhiêu bộ nhớ?</li>
+                </ol>
+                <pre>Hiệu quả giải thuật
+       /             /          Thời gian     Bộ nhớ</pre>
+            </div>
+
+            <!-- Slide 17 -->
+            <div class="section-card" data-slide="17" data-title="Tại sao không dùng thời gian chạy thực tế?">
+                <span class="slide-badge">Phần 8. Độ phức tạp</span>
+                <h2 class="slide-title">Tại sao không dùng thời gian chạy thực tế?</h2>
+                <p>Ví dụ:</p>
+                <ul>
+                    <li>Máy A: 1 giây</li>
+                    <li>Máy B: 2 giây</li>
+                </ul>
+                <p>Không thể kết luận ngay máy A có giải thuật tốt hơn. Vì tốc độ còn phụ thuộc:</p>
+                <ul>
+                    <li>CPU</li>
+                    <li>RAM</li>
+                    <li>Ngôn ngữ lập trình</li>
+                    <li>Hệ điều hành</li>
+                    <li>Trình biên dịch</li>
+                    <li>Dữ liệu đầu vào</li>
+                </ul>
+                <div class="highlight-box">
+                    <p>Do đó cần một cách đánh giá độc lập với phần cứng → <strong>Độ phức tạp Big O</strong></p>
+                </div>
+            </div>
+
+            <!-- Slide 18 -->
+            <div class="section-card" data-slide="18" data-title="Big O là gì?">
+                <span class="slide-badge">Phần 8. Độ phức tạp</span>
+                <h2 class="slide-title">Big O là gì?</h2>
+                <p>Big O mô tả tốc độ tăng của chi phí khi kích thước dữ liệu n tăng.</p>
+                <p>Một số dạng phổ biến:</p>
+                <ul>
+                    <li><code>O(1)</code></li>
+                    <li><code>O(log n)</code></li>
+                    <li><code>O(n)</code></li>
+                    <li><code>O(n log n)</code></li>
+                    <li><code>O(n²)</code></li>
+                    <li><code>O(2ⁿ)</code></li>
+                </ul>
+                <p>Không cần học thuộc ngay.</p>
+                <div class="highlight-box">
+                    <p><strong>Điều quan trọng đầu tiên:</strong> n càng lớn, ta cần biết giải thuật "phình ra" nhanh đến mức nào.</p>
+                </div>
+            </div>
+
+            <!-- Slide 19 -->
+            <div class="section-card" data-slide="19" data-title="O(1) – Hằng số">
+                <span class="slide-badge">Phần 8. Độ phức tạp</span>
+                <h2 class="slide-title">O(1) – Hằng số</h2>
+                <p>Ví dụ: <code>a[5]</code></p>
+                <p>Muốn lấy phần tử thứ 5 → chỉ cần một thao tác truy cập.</p>
+                <p>Dù mảng có 100 phần tử, 1.000 phần tử, hay 1.000.000 phần tử thì việc lấy <code>a[5]</code> vẫn gần như không đổi → <strong>O(1)</strong></p>
+                <pre>Hình dung
+n tăng   ──────────────→
+Chi phí  ─────── không tăng đáng kể</pre>
+            </div>
+
+            <!-- Slide 20 -->
+            <div class="section-card" data-slide="20" data-title="O(n) – Tuyến tính">
+                <span class="slide-badge">Phần 8. Độ phức tạp</span>
+                <h2 class="slide-title">O(n) – Tuyến tính</h2>
+                <p>Ví dụ tìm kiếm tuần tự:</p>
+                <pre>10  20  30  40  50  60
+↑
+kiểm tra từng phần tử</pre>
+                <p>Nếu có n phần tử:</p>
+                <p>Trường hợp xấu nhất: <strong>n lần kiểm tra</strong> → <code>O(n)</code></p>
+                <p>Ví dụ:</p>
+                <ul>
+                    <li>100 phần tử → tối đa khoảng 100 lần</li>
+                    <li>1.000 phần tử → tối đa khoảng 1.000 lần</li>
+                    <li>1.000.000 phần tử → tối đa khoảng 1.000.000 lần</li>
+                </ul>
+            </div>
+
+            <!-- Slide 21 -->
+            <div class="section-card" data-slide="21" data-title="O(n²) – Bình phương">
+                <span class="slide-badge">Phần 8. Độ phức tạp</span>
+                <h2 class="slide-title">O(n²) – Bình phương</h2>
+                <p>Ví dụ:</p>
+                <pre>for i
+    for j</pre>
+                <p>Một vòng lặp nằm trong một vòng lặp khác.</p>
+                <ul>
+                    <li>Nếu <code>n = 10</code> → khoảng 100 lần.</li>
+                    <li>Nếu <code>n = 1.000</code> → khoảng 1.000.000 lần.</li>
+                    <li>Nếu <code>n = 1.000.000</code> → khoảng 10¹² lần.</li>
+                </ul>
+                <div class="warning-box">
+                    <p><strong>Bài học:</strong> Khi dữ liệu rất lớn, O(n²) có thể trở thành vấn đề nghiêm trọng.</p>
+                </div>
+            </div>
+
+            <!-- Slide 22 -->
+            <div class="section-card" data-slide="22" data-title="So sánh Big O">
+                <span class="slide-badge">Phần 9. So sánh các độ phức tạp</span>
+                <h2 class="slide-title">So sánh Big O</h2>
+                <p>Từ thường tốt hơn → thường kém hơn:</p>
+                <pre>O(1)
+  ↓
+O(log n)
+  ↓
+O(n)
+  ↓
+O(n log n)
+  ↓
+O(n²)
+  ↓
+O(2ⁿ)</pre>
+                <h3 class="sub-title">Với dữ liệu lớn</h3>
+                <p>Các giải thuật có tốc độ tăng chậm thường có lợi thế rất lớn.</p>
+                <div class="highlight-box">
+                    <p><strong>Cần lưu ý:</strong> Big O không phải thời gian chạy chính xác. Nó mô tả xu hướng tăng trưởng của chi phí.</p>
+                </div>
+            </div>
+
+            <!-- Slide 23 -->
+            <div class="section-card" data-slide="23" data-title="Bài toán quản lý sinh viên">
+                <span class="slide-badge">Phần 10. Ví dụ thực tế</span>
+                <h2 class="slide-title">Bài toán quản lý sinh viên</h2>
+                <p>Yêu cầu:</p>
+                <ul>
+                    <li>Thêm sinh viên</li>
+                    <li>Xóa sinh viên</li>
+                    <li>Tìm sinh viên</li>
+                    <li>Sắp xếp sinh viên</li>
+                    <li>Hiển thị danh sách</li>
+                </ul>
+                <div class="warning-box">
+                    <p><strong>Câu hỏi:</strong> Có nên sử dụng cùng một cấu trúc dữ liệu cho tất cả các thao tác?</p>
+                </div>
+                <p>Không nhất thiết. Có thể cần lựa chọn cấu trúc dựa trên:</p>
+                <ul>
+                    <li>Số lượng dữ liệu</li>
+                    <li>Tần suất tìm kiếm</li>
+                    <li>Tần suất thêm/xóa</li>
+                    <li>Yêu cầu về bộ nhớ</li>
+                    <li>Yêu cầu về tốc độ</li>
+                </ul>
+            </div>
+
+            <!-- Slide 24 -->
+            <div class="section-card" data-slide="24" data-title="Ví dụ: hệ thống ngân hàng">
+                <span class="slide-badge">Phần 10. Ví dụ thực tế</span>
+                <h2 class="slide-title">Ví dụ: hệ thống ngân hàng</h2>
+                <p>Giả sử có: <strong>10 triệu giao dịch</strong></p>
+                <p>Các yêu cầu: Tìm giao dịch, Sắp xếp giao dịch, Tính tổng, Lọc giao dịch, Tra cứu theo mã, Phân tích theo thời gian.</p>
+
+                <h3 class="sub-title">Nếu thiết kế dữ liệu không phù hợp:</h3>
+                <pre>10 triệu bản ghi → Tìm kiếm tuần tự → Thời gian xử lý lớn</pre>
+
+                <h3 class="sub-title">Nếu lựa chọn cấu trúc dữ liệu và giải thuật phù hợp:</h3>
+                <pre>Cấu trúc dữ liệu phù hợp + Giải thuật phù hợp → Xử lý nhanh hơn</pre>
+            </div>
+
+            <!-- Slide 25 -->
+            <div class="section-card" data-slide="25" data-title="Từ bài toán đến chương trình">
+                <span class="slide-badge">Phần 11. Quy trình giải quyết bài toán</span>
+                <h2 class="slide-title">Từ bài toán đến chương trình</h2>
+                <p>Có thể áp dụng quy trình:</p>
+                <pre>        Bài toán
+           ↓
+    Phân tích yêu cầu
+           ↓
+      Xác định dữ liệu
+           ↓
+ Chọn cấu trúc dữ liệu
+           ↓
+    Xây dựng giải thuật
+           ↓
+      Cài đặt chương trình
+           ↓
+       Kiểm thử
+           ↓
+      Đánh giá hiệu quả</pre>
+                <div class="highlight-box">
+                    <p>Đây là tư duy rất quan trọng của môn học.</p>
+                </div>
+            </div>
+
+            <!-- Slide 26 -->
+            <div class="section-card" data-slide="26" data-title="Bài toán tìm sinh viên">
+                <span class="slide-badge">Phần 12. Ví dụ minh họa tổng hợp</span>
+                <h2 class="slide-title">Bài toán tìm sinh viên</h2>
+                <p>Bài toán: Có 1 triệu sinh viên. Tìm sinh viên có mã <code>SV123456</code></p>
+
+                <h3 class="sub-title">Phương án 1</h3>
+                <p>Lưu danh sách không có thứ tự → Tìm tuần tự: <code>O(n)</code></p>
+
+                <h3 class="sub-title">Phương án 2</h3>
+                <p>Sắp xếp dữ liệu theo mã sinh viên → Có thể dùng tìm kiếm nhị phân: <code>O(log n)</code></p>
+
+                <div class="highlight-box">
+                    <p><strong>Bài học:</strong> Không chỉ hỏi: <em>"Có tìm được không?"</em> Mà phải hỏi: <em>"Tìm như thế nào để hiệu quả?"</em></p>
+                </div>
+            </div>
+
+            <!-- Slide 27 -->
+            <div class="section-card" data-slide="27" data-title="Ba câu hỏi khi giải một bài toán">
+                <span class="slide-badge">Phần 13. Tư duy quan trọng nhất</span>
+                <h2 class="slide-title">Ba câu hỏi khi giải một bài toán</h2>
+                <p>Khi gặp một bài toán lập trình, hãy đặt 3 câu hỏi:</p>
+
+                <h3 class="sub-title">Câu hỏi 1: Dữ liệu của bài toán là gì?</h3>
+                <p>Số? Chuỗi? Danh sách? Quan hệ giữa các đối tượng?</p>
+
+                <h3 class="sub-title">Câu hỏi 2: Dữ liệu nên được tổ chức như thế nào?</h3>
+                <p>Array? Linked List? Stack? Queue? Tree? Graph? Hash?</p>
+
+                <h3 class="sub-title">Câu hỏi 3: Giải thuật nào phù hợp?</h3>
+                <p>Search? Sort? Traverse? Divide and Conquer?...</p>
+            </div>
+
+            <!-- Slide 28 -->
+            <div class="section-card" data-slide="28" data-title="Những sai lầm của người mới học">
+                <span class="slide-badge">Phần 14. Những sai lầm thường gặp</span>
+                <h2 class="slide-title">Những sai lầm của người mới học</h2>
+                
+                <h3 class="sub-title">Sai lầm 1</h3>
+                <p>Chỉ quan tâm: <em>"Code chạy được."</em></p>
+                <p>Trong thực tế cần quan tâm: <em>"Code chạy đúng và hiệu quả."</em></p>
+
+                <h3 class="sub-title">Sai lầm 2</h3>
+                <p>Học thuộc code → Không hiểu bản chất.</p>
+
+                <h3 class="sub-title">Sai lầm 3</h3>
+                <p>Không quan tâm kích thước dữ liệu (100 bản ghi và 100 triệu bản ghi là hai vấn đề hoàn toàn khác nhau).</p>
+
+                <h3 class="sub-title">Sai lầm 4</h3>
+                <p>Không phân tích độ phức tạp.</p>
+            </div>
+
+            <!-- Slide 29 -->
+            <div class="section-card" data-slide="29" data-title="Những kiến thức cần nhớ">
+                <span class="slide-badge">Phần 15. Tổng kết chương</span>
+                <h2 class="slide-title">Những kiến thức cần nhớ</h2>
+                
+                <p><strong>Dữ liệu:</strong> Là thông tin được máy tính lưu trữ và xử lý.</p>
+                <p><strong>Cấu trúc dữ liệu:</strong> Là cách tổ chức và lưu trữ dữ liệu.</p>
+                <p><strong>Giải thuật:</strong> Là tập hợp các bước để giải quyết bài toán.</p>
+                <p><strong>Độ phức tạp:</strong> Đánh giá mức độ sử dụng Thời gian & Bộ nhớ.</p>
+                <p><strong>Big O:</strong> Mô tả tốc độ tăng của chi phí khi dữ liệu tăng.</p>
+            </div>
+
+            <!-- Slide 30 -->
+            <div class="section-card" data-slide="30" data-title="Sơ đồ tổng kết">
+                <span class="slide-badge">Phần 15. Tổng kết chương</span>
+                <h2 class="slide-title">Sơ đồ tổng kết</h2>
+                <pre>                 BÀI TOÁN
+                     │
+                     ▼
+                  DỮ LIỆU
+                     │
+                     ▼
+          ┌─────────────────────┐
+          │  CẤU TRÚC DỮ LIỆU   │
+          └──────────┬──────────┘
+                     │
+                     +
+                     │
+          ┌──────────▼──────────┐
+          │      GIẢI THUẬT     │
+          └──────────┬──────────┘
+                     │
+                     ▼
+                CHƯƠNG TRÌNH
+                     │
+                     ▼
+              ĐÁNH GIÁ HIỆU QUẢ
+                /                          /                       Thời gian        Bộ nhớ</pre>
+                <div class="highlight-box">
+                    <p><strong>Thông điệp cuối chương:</strong> Cấu trúc dữ liệu quyết định cách dữ liệu được tổ chức; giải thuật quyết định cách dữ liệu được xử lý; sự kết hợp của hai yếu tố quyết định hiệu quả của chương trình.</p>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Footer Control Buttons -->
+        <footer>
+            <button class="btn btn-secondary" id="prevBtn">← Slide Trước</button>
+            <span style="font-size: 0.9rem; color: var(--text-muted); font-weight: 500;">Dùng phím mũi tên ← → để chuyển slide</span>
+            <button class="btn btn-primary" id="nextBtn">Slide Tiếp →</button>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.section-card');
+            const navList = document.getElementById('navList');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const slideIndicator = document.getElementById('slideIndicator');
+            const progressBar = document.getElementById('progressBar');
+            const sidebar = document.getElementById('sidebar');
+            const toggleSidebar = document.getElementById('toggleSidebar');
+
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            // Generate Nav List Dynamically
+            slides.forEach((slide, index) => {
+                const slideNum = slide.getAttribute('data-slide');
+                const title = slide.getAttribute('data-title');
+                const badge = slide.querySelector('.slide-badge')?.innerText || '';
+
+                const li = document.createElement('li');
+                li.className = `nav-item ${index === 0 ? 'active' : ''}`;
+                li.innerHTML = `<span style="opacity:0.7; font-size:0.8rem; margin-right:8px;">${slideNum}.</span> ${title}`;
+                li.addEventListener('click', () => {
+                    goToSlide(index);
+                    if (window.innerWidth <= 768) {
+                        sidebar.classList.remove('open');
+                    }
+                });
+                navList.appendChild(li);
+            });
+
+            const navItems = document.querySelectorAll('.nav-item');
+
+            function updateUI() {
+                slides.forEach((slide, idx) => {
+                    slide.classList.toggle('active', idx === currentSlide);
+                });
+
+                navItems.forEach((item, idx) => {
+                    item.classList.toggle('active', idx === currentSlide);
+                    if (idx === currentSlide) {
+                        item.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                    }
+                });
+
+                slideIndicator.innerText = `Slide ${currentSlide + 1} / ${totalSlides}`;
+                const progress = ((currentSlide + 1) / totalSlides) * 100;
+                progressBar.style.width = `${progress}%`;
+
+                prevBtn.disabled = currentSlide === 0;
+                nextBtn.disabled = currentSlide === totalSlides - 1;
+            }
+
+            function goToSlide(index) {
+                if (index >= 0 && index < totalSlides) {
+                    currentSlide = index;
+                    updateUI();
+                }
+            }
+
+            prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+            nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+            // Keyboard Navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === 'Space') {
+                    goToSlide(currentSlide + 1);
+                } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                    goToSlide(currentSlide - 1);
+                }
+            });
+
+            // Sidebar Toggle for Mobile
+            toggleSidebar.addEventListener('click', () => {
+                sidebar.classList.toggle('open');
+            });
+
+            updateUI();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chương 2: Các Cấu Trúc Dữ Liệu Cơ Bản</title>
+  <style>
+    /* CSS RESET & CONTAINER */
+    .slide-deck-container * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .slide-deck-container {
+      width: 100%;
+      max-width: 960px;
+      margin: 20px auto;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 16px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* HEADER & PROGRESS BAR */
+    .slide-header {
+      padding: 16px 24px;
+      background: #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+    }
+
+    .slide-title-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .slide-counter {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      height: 4px;
+      background: #334155;
+      width: 100%;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* SLIDE CONTENT AREA */
+    .slide-viewport {
+      min-height: 480px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .slide {
+      display: none;
+      animation: fadeIn 0.4s ease-in-out forwards;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2.slide-h2 {
+      font-size: 1.6rem;
+      color: #f1f5f9;
+      margin-bottom: 20px;
+      border-left: 4px solid #38bdf8;
+      padding-left: 12px;
+    }
+
+    .slide-body {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+
+    .slide-body p {
+      margin-bottom: 12px;
+    }
+
+    .slide-body ul, .slide-body ol {
+      margin-left: 24px;
+      margin-bottom: 16px;
+    }
+
+    .slide-body li {
+      margin-bottom: 8px;
+    }
+
+    /* CODE BOX */
+    pre.code-block {
+      background: #090d16;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 16px;
+      font-family: 'Consolas', 'Fira Code', Monaco, monospace;
+      font-size: 0.95rem;
+      color: #38bdf8;
+      overflow-x: auto;
+      margin: 16px 0;
+      line-height: 1.5;
+    }
+
+    .code-keyword { color: #f43f5e; font-weight: bold; }
+    .code-type { color: #818cf8; }
+    .code-string { color: #34d399; }
+    .code-comment { color: #64748b; font-style: italic; }
+
+    /* VISUALIZATION CARDS */
+    .visual-container {
+      background: #1e293b;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 16px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .array-box {
+      border: 2px solid #38bdf8;
+      border-radius: 8px;
+      padding: 10px 16px;
+      background: #0f172a;
+      text-align: center;
+      font-family: monospace;
+      min-width: 70px;
+    }
+    .array-box .val { font-weight: bold; color: #34d399; }
+    .array-box .idx { font-size: 0.75rem; color: #94a3b8; margin-top: 4px; }
+
+    .stack-visual {
+      display: flex;
+      flex-direction: column-reverse;
+      width: 160px;
+      border: 3px solid #818cf8;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      padding: 6px;
+      background: #0f172a;
+      gap: 6px;
+    }
+
+    .stack-item {
+      background: #312e81;
+      color: #e0e7ff;
+      padding: 8px;
+      text-align: center;
+      border-radius: 4px;
+      font-weight: bold;
+      font-family: monospace;
+    }
+
+    .queue-visual {
+      display: flex;
+      border-top: 3px solid #34d399;
+      border-bottom: 3px solid #34d399;
+      padding: 8px;
+      gap: 8px;
+      background: #0f172a;
+    }
+
+    .queue-item {
+      background: #064e3b;
+      color: #a7f3d0;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-family: monospace;
+    }
+
+    /* FOOTER & CONTROLS */
+    .slide-footer {
+      padding: 16px 24px;
+      background: #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #334155;
+    }
+
+    .btn-nav {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-nav:hover {
+      background: #7dd3fc;
+    }
+
+    .btn-nav:disabled {
+      background: #334155;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+ <aside id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" style="display:inline-block; margin-bottom:15px; color:#38bdf8; text-decoration:none; font-size:0.9rem; font-weight:bold;">&larr; Về Menu Chính</a>
+          </div>
+        <ul class="nav-list" id="navList">
+            <!-- Nav Items generated dynamically via JS -->
+        </ul>
+    </aside>
+<div class="slide-deck-container">
+  <!-- Header -->
+  <div class="slide-header">
+    <span class="slide-title-tag">Chương 2: Cấu Trúc Dữ Liệu Cơ Bản</span>
+    <span class="slide-counter" id="slideCounter">Slide 1 / 28</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+  <!-- Viewport chứa Slides -->
+  <div class="slide-viewport">
+
+    <!-- Slide 1 -->
+    <div class="slide active">
+      <h2 class="slide-h2">1. Danh sách – List (Khái niệm)</h2>
+      <div class="slide-body">
+        <p>Danh sách là một tập hợp các phần tử được tổ chức theo một thứ tự nhất định.</p>
+        <p><strong>Ví dụ trong quản lý phạm nhân:</strong></p>
+        <div class="visual-container">
+          <div class="array-box"><div class="val">PN001</div></div>
+          <div class="array-box"><div class="val">PN002</div></div>
+          <div class="array-box"><div class="val">PN003</div></div>
+          <div class="array-box"><div class="val">PN004</div></div>
+          <div class="array-box"><div class="val">PN005</div></div>
+        </div>
+        <p>Mỗi phần tử có thể chứa các thuộc tính: Mã phạm nhân, Họ tên, Năm sinh, Loại án, Thời hạn chấp hành án.</p>
+        <p><em>Trong chương này, ta biểu diễn danh sách bằng mảng tĩnh.</em></p>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide">
+      <h2 class="slide-h2">2. Biểu diễn danh sách bằng mảng</h2>
+      <div class="slide-body">
+        <pre class="code-block"><span class="code-type">string</span> ds[100];
+<span class="code-type">int</span> n;</pre>
+        <ul>
+          <li><code>ds</code>: mảng lưu trữ mã danh sách phạm nhân.</li>
+          <li><code>100</code>: số lượng phần tử tối đa của mảng.</li>
+          <li><code>n</code>: số phạm nhân hiện có trong danh sách.</li>
+        </ul>
+        <div class="visual-container">
+          <div class="array-box"><div class="val">PN001</div><div class="idx">ds[0]</div></div>
+          <div class="array-box"><div class="val">PN002</div><div class="idx">ds[1]</div></div>
+          <div class="array-box"><div class="val">PN003</div><div class="idx">ds[2]</div></div>
+        </div>
+        <p>👉 Số phần tử hiện tại: <code>n = 3</code> (sử dụng từ <code>ds[0]</code> đến <code>ds[n-1]</code>).</p>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide">
+      <h2 class="slide-h2">3. Các phép toán cơ bản trên danh sách</h2>
+      <div class="slide-body">
+        <p>Các thao tác cốt lõi trên mảng/danh sách bao gồm:</p>
+        <ul>
+          <li><strong>Khởi tạo danh sách:</strong> Thiết lập <code>n = 0</code></li>
+          <li><strong>Thêm phần tử:</strong> Thêm vào cuối hoặc vị trí bất kỳ</li>
+          <li><strong>Xóa phần tử:</strong> Theo vị trí index</li>
+          <li><strong>Tìm kiếm:</strong> Tìm kiếm tuần tự theo mã</li>
+          <li><strong>Cập nhật & Duyệt:</strong> Duyệt danh sách để in/thống kê</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide">
+      <h2 class="slide-h2">4. Thêm phạm nhân vào cuối danh sách</h2>
+      <div class="slide-body">
+        <p>Giả sử danh sách hiện tại có 3 phần tử: <code>PN001, PN002, PN003</code> (n = 3).</p>
+        <p>Thêm <code>PN004</code> vào cuối:</p>
+        <div class="visual-container">
+          <div class="array-box"><div class="val">PN001</div><div class="idx">[0]</div></div>
+          <div class="array-box"><div class="val">PN002</div><div class="idx">[1]</div></div>
+          <div class="array-box"><div class="val">PN003</div><div class="idx">[2]</div></div>
+          <div class="array-box" style="border-style:dashed;"><div class="val" style="color:#38bdf8;">PN004</div><div class="idx">[3] (n)</div></div>
+        </div>
+        <p><strong>Thuật toán:</strong></p>
+        <ol>
+          <li>Kiểm tra xem danh sách đã đầy chưa (<code>n &lt; 100</code>).</li>
+          <li>Gán giá trị mới vào vị trí index <code>n</code>.</li>
+          <li>Tăng <code>n</code> lên 1 đơn vị.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide">
+      <h2 class="slide-h2">5. Code: Thêm phần tử vào cuối</h2>
+      <div class="slide-body">
+        <pre class="code-block"><span class="code-type">void</span> them(<span class="code-type">string</span> ma) {
+    ds[n] = ma;
+    n++;
+}</pre>
+        <p><strong>Cách sử dụng:</strong></p>
+        <pre class="code-block">them(<span class="code-string">"PN001"</span>);
+them(<span class="code-string">"PN002"</span>);
+them(<span class="code-string">"PN003"</span>);</pre>
+      </div>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class="slide">
+      <h2 class="slide-h2">6. Thêm phần tử vào vị trí bất kỳ</h2>
+      <div class="slide-body">
+        <p>Muốn thêm <code>PN003</code> vào vị trí giữa index 2:</p>
+        <p>👉 Phải dịch chuyển các phần tử từ vị trí cần chèn sang bên phải 1 ô để chừa chỗ trống.</p>
+        <p><strong>Các bước thực hiện:</strong></p>
+        <ol>
+          <li>Dịch các phần tử từ chỉ số <code>n-1</code> về <code>vt</code> sang phải.</li>
+          <li>Đưa phần tử mới vào vị trí <code>vt</code>.</li>
+          <li>Tăng <code>n</code> lên 1.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Slide 7 -->
+    <div class="slide">
+      <h2 class="slide-h2">7. Code: Thêm vào vị trí bất kỳ</h2>
+      <div class="slide-body">
+        <pre class="code-block"><span class="code-type">void</span> themTaiViTri(<span class="code-type">string</span> ma, <span class="code-type">int</span> vt) {
+    <span class="code-keyword">for</span> (<span class="code-type">int</span> i = n; i > vt; i--) {
+        ds[i] = ds[i - 1]; <span class="code-comment">// Dịch sang phải</span>
+    }
+    ds[vt] = ma;
+    n++;
+}</pre>
+        <pre class="code-block">themTaiViTri(<span class="code-string">"PN003"</span>, 2);</pre>
+      </div>
+    </div>
+
+    <!-- Slide 8 -->
+    <div class="slide">
+      <h2 class="slide-h2">8. Xóa một phần tử khỏi danh sách</h2>
+      <div class="slide-body">
+        <p>Khi xóa phần tử tại vị trí <code>vt</code>:</p>
+        <p>👉 Dịch toàn bộ các phần tử đứng phía sau vị trí đó sang bên trái 1 ô để lấp khoảng trống, sau đó giảm <code>n</code> đi 1.</p>
+      </div>
+    </div>
+
+    <!-- Slide 9 -->
+    <div class="slide">
+      <h2 class="slide-h2">9. Code: Xóa phần tử</h2>
+      <div class="slide-body">
+        <pre class="code-block"><span class="code-type">void</span> xoa(<span class="code-type">int</span> vt) {
+    <span class="code-keyword">for</span> (<span class="code-type">int</span> i = vt; i &lt; n - 1; i++) {
+        ds[i] = ds[i + 1]; <span class="code-comment">// Dịch sang trái</span>
+    }
+    n--;
+}</pre>
+        <pre class="code-block">xoa(1); <span class="code-comment">// Xóa phần tử tại vị trí index 1</span></pre>
+      </div>
+    </div>
+
+    <!-- Slide 10 -->
+    <div class="slide">
+      <h2 class="slide-h2">10. Tìm kiếm và Duyệt danh sách</h2>
+      <div class="slide-body">
+        <p><strong>Thuật toán Tìm kiếm tuần tự:</strong> Duyệt từ đầu đến cuối mảng, so sánh từng phần tử với mã cần tìm. Nếu trùng thì trả về chỉ số (index), duyệt hết không thấy trả về -1.</p>
+        <pre class="code-block"><span class="code-type">int</span> timKiem(<span class="code-type">string</span> ma) {
+    <span class="code-keyword">for</span> (<span class="code-type">int</span> i = 0; i &lt; n; i++) {
+        <span class="code-keyword">if</span> (ds[i] == ma) <span class="code-keyword">return</span> i;
+    }
+    <span class="code-keyword">return</span> -1;
+}</pre>
+      </div>
+    </div>
+
+    <!-- Slide 11 -->
+    <div class="slide">
+      <h2 class="slide-h2">11. Khái niệm Ngăn xếp – Stack</h2>
+      <div class="slide-body">
+        <p>Stack hoạt động theo nguyên tắc: <strong>LIFO (Last In, First Out)</strong> – Vào sau, Ra trước.</p>
+        <div class="visual-container">
+          <div class="stack-visual">
+            <div class="stack-item">PN001</div>
+            <div class="stack-item">PN002</div>
+            <div class="stack-item" style="background:#4f46e5; border:1px solid #38bdf8;">PN003 ← top</div>
+          </div>
+        </div>
+        <p>Ví dụ: Xếp chồng hồ sơ. Hồ sơ nào đưa vào sau cùng sẽ được lấy ra đầu tiên.</p>
+      </div>
+    </div>
+
+    <!-- Slide 12 -->
+    <div class="slide">
+      <h2 class="slide-h2">12. Biểu diễn Stack bằng Mảng</h2>
+      <div class="slide-body">
+        <pre class="code-block"><span class="code-type">string</span> stack[100];
+<span class="code-type">int</span> top = -1; <span class="code-comment">// -1 có nghĩa là Stack đang rỗng</span></pre>
+        <ul>
+          <li>Khi thêm phần tử đầu tiên: <code>top = 0</code></li>
+          <li><code>top</code> luôn trỏ vào phần tử ở trên cùng của Stack.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Slide 13 -->
+    <div class="slide">
+      <h2 class="slide-h2">13. Thao tác Push (Thêm vào Stack)</h2>
+      <div class="slide-body">
+        <p>Thêm phần tử vào đỉnh Stack:</p>
+        <pre class="code-block"><span class="code-type">void</span> push(<span class="code-type">string</span> ma) {
+    top++;
+    stack[top] = ma;
+}</pre>
+        <pre class="code-block">push(<span class="code-string">"PN001"</span>);
+push(<span class="code-string">"PN002"</span>);
+push(<span class="code-string">"PN003"</span>);</pre>
+      </div>
+    </div>
+
+    <!-- Slide 14 -->
+    <div class="slide">
+      <h2 class="slide-h2">14. Thao tác Pop (Rút khỏi Stack)</h2>
+      <div class="slide-body">
+        <p>Lấy phần tử trên đỉnh Stack ra và giảm <code>top</code>:</p>
+        <pre class="code-block"><span class="code-type">string</span> pop() {
+    <span class="code-type">string</span> x = stack[top];
+    top--;
+    <span class="code-keyword">return</span> x;
+}</pre>
+        <pre class="code-block"><span class="code-type">string</span> ma = pop(); <span class="code-comment">// Lấy được PN003</span></pre>
+      </div>
+    </div>
+
+    <!-- Slide 15 -->
+    <div class="slide">
+      <h2 class="slide-h2">15. Các phép toán Peek & isEmpty trên Stack</h2>
+      <div class="slide-body">
+        <pre class="code-block"><span class="code-comment">// Xem phần tử đỉnh mà không xóa</span>
+<span class="code-type">string</span> peek() {
+    <span class="code-keyword">return</span> stack[top];
+}
+
+<span class="code-comment">// Kiểm tra Stack rỗng</span>
+<span class="code-type">bool</span> isEmpty() {
+    <span class="code-keyword">return</span> top == -1;
+}</pre>
+      </div>
+    </div>
+
+    <!-- Slide 16 -->
+    <div class="slide">
+      <h2 class="slide-h2">16. Khái niệm Hàng đợi – Queue</h2>
+      <div class="slide-body">
+        <p>Queue hoạt động theo nguyên tắc: <strong>FIFO (First In, First Out)</strong> – Vào trước, Ra trước.</p>
+        <div class="visual-container">
+          <div class="queue-visual">
+            <div class="queue-item">PN001 (front)</div>
+            <div class="queue-item">PN002</div>
+            <div class="queue-item">PN003</div>
+            <div class="queue-item">PN004 (rear)</div>
+          </div>
+        </div>
+        <p>Ví dụ: Xếp hàng chờ khám sức khỏe. Người vào trước sẽ được phục vụ trước.</p>
+      </div>
+    </div>
+
+    <!-- Slide 17 -->
+    <div class="slide">
+      <h2 class="slide-h2">17. Biểu diễn Queue bằng mảng</h2>
+      <div class="slide-body">
+        <pre class="code-block"><span class="code-type">string</span> queue[100];
+<span class="code-type">int</span> front = 0;
+<span class="code-type">int</span> rear = -1;</pre>
+        <ul>
+          <li><code>front</code>: Quản lý vị trí phần tử đầu hàng.</li>
+          <li><code>rear</code>: Quản lý vị trí phần tử cuối hàng.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Slide 18 -->
+    <div class="slide">
+      <h2 class="slide-h2">18. Thao tác Enqueue (Thêm vào Queue)</h2>
+      <div class="slide-body">
+        <p>Thêm phần tử mới vào cuối hàng đợi (tăng <code>rear</code>):</p>
+        <pre class="code-block"><span class="code-type">void</span> enqueue(<span class="code-type">string</span> ma) {
+    rear++;
+    queue[rear] = ma;
+}</pre>
+      </div>
+    </div>
+
+    <!-- Slide 19 -->
+    <div class="slide">
+      <h2 class="slide-h2">19. Thao tác Dequeue (Lấy ra khỏi Queue)</h2>
+      <div class="slide-body">
+        <p>Lấy phần tử đầu hàng ra khỏi Queue (tăng <code>front</code>):</p>
+        <pre class="code-block"><span class="code-type">string</span> dequeue() {
+    <span class="code-type">string</span> x = queue[front];
+    front++;
+    <span class="code-keyword">return</span> x;
+}</pre>
+      </div>
+    </div>
+
+    <!-- Slide 20 -->
+    <div class="slide">
+      <h2 class="slide-h2">20. Vấn đề bộ nhớ của Queue tuyến tính</h2>
+      <div class="slide-body">
+        <p>Sau nhiều lần thực hiện <code>dequeue()</code>, biến <code>front</code> sẽ dịch chuyển dần về phía cuối mảng.</p>
+        <p>👉 Dẫn đến tình trạng các ô đầu mảng bị bỏ trống nhưng không thể tái sử dụng ( Queue tràn giả ). Giải pháp nâng cao là sử dụng <strong>Hàng đợi vòng (Circular Queue)</strong>.</p>
+      </div>
+    </div>
+
+    <!-- Slide 21 -->
+    <div class="slide">
+      <h2 class="slide-h2">21. Khái niệm Cây nhị phân (Binary Tree)</h2>
+      <div class="slide-body">
+        <p>Cây nhị phân là cấu trúc dữ liệu dạng cây trong đó mỗi nút có <strong>tối đa 2 nút con</strong> (Con trái và Con phải).</p>
+        <pre class="code-block" style="text-align: center;">
+       Gốc (50)
+      /        \
+  Con trái(30)  Con phải(70)
+        </pre>
+      </div>
+    </div>
+
+    <!-- Slide 22 -->
+    <div class="slide">
+      <h2 class="slide-h2">22. Cây nhị phân tìm kiếm (BST)</h2>
+      <div class="slide-body">
+        <p>Cây nhị phân tìm kiếm (BST) là cây nhị phân thỏa mãn điều kiện:</p>
+        <ul>
+          <li>Tất cả phần tử thuộc cây con bên <strong>trái &lt; nút gốc</strong>.</li>
+          <li>Tất cả phần tử thuộc cây con bên <strong>phải &gt; nút gốc</strong>.</li>
+        </ul>
+        <pre class="code-block" style="text-align: center;">
+          50
+        /    \
+      30      70
+     /  \    /  \
+   20   40  60   80
+        </pre>
+        <p>👉 Thứ tự sắp xếp tăng dần: <code>20 &lt; 30 &lt; 40 &lt; 50 &lt; 60 &lt; 70 &lt; 80</code>.</p>
+      </div>
+    </div>
+
+    <!-- Slide 23 -->
+    <div class="slide">
+      <h2 class="slide-h2">23. Ứng dụng BST trong quản lý</h2>
+      <div class="slide-body">
+        <p>Tổ chức mã phạm nhân dạng số trên BST giúp tối ưu hóa thời gian tìm kiếm:</p>
+        <p>Độ phức tạp trung bình khi tìm kiếm trên BST là <strong>O(log n)</strong>, nhanh hơn nhiều so với tìm kiếm tuần tự trên mảng <strong>O(n)</strong>.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer Navigation -->
+  <div class="slide-footer">
+    <button class="btn-nav" id="prevBtn" onclick="changeSlide(-1)">❮ Trước</button>
+    <button class="btn-nav" id="nextBtn" onclick="changeSlide(1)">Sau ❯</button>
+  </div>
+</div>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const slideCounter = document.getElementById('slideCounter');
+  const progressFill = document.getElementById('progressFill');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function updateSlideDisplay() {
+    slides.forEach((slide, index) => {
+      slide.classList.toggle('active', index === currentSlide);
+    });
+
+    slideCounter.textContent = `Slide ${currentSlide + 1} / ${slides.length}`;
+    progressFill.style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
+
+    prevBtn.disabled = currentSlide === 0;
+    nextBtn.disabled = currentSlide === slides.length - 1;
+  }
+
+  function changeSlide(direction) {
+    currentSlide += direction;
+    if (currentSlide < 0) currentSlide = 0;
+    if (currentSlide >= slides.length) currentSlide = slides.length - 1;
+    updateSlideDisplay();
+  }
+
+  // Lắng nghe phím mũi tên để chuyển Slide
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') changeSlide(1);
+    if (e.key === 'ArrowLeft') changeSlide(-1);
+  });
+
+  // Khởi tạo trạng thái ban đầu
+  updateSlideDisplay();
+</script>
+
+</body>
+</html>

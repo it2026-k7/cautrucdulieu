@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Giảng Cấu Trúc Dữ Liệu và Giải Thuật - Sắp Xếp & Tìm Kiếm</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-green: #10b981;
+            --accent-yellow: #f59e0b;
+            --accent-purple: #8b5cf6;
+            --border-color: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-x: hidden;
+        }
+
+        /* Top Bar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            background-color: rgba(15, 23, 42, 0.95);
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+        }
+
+        .header-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .slide-counter {
+            background-color: #1e293b;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Main Slide Display */
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .slide-container {
+            width: 100%;
+            max-width: 960px;
+            min-height: 540px;
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            display: none;
+            flex-direction: column;
+            animation: fadeIn 0.3s ease-in-out;
+            position: relative;
+            overflow-y: auto;
+            max-height: calc(100vh - 150px);
+        }
+
+        .slide-container.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-header {
+            font-size: 1.5rem;
+            color: #38bdf8;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-content {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #e2e8f0;
+            flex: 1;
+        }
+
+        /* Content Blocks */
+        p {
+            margin-bottom: 12px;
+        }
+
+        ul, ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .code-block {
+            background-color: #090d16;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            font-family: 'Consolas', 'Fira Code', monospace;
+            font-size: 0.95rem;
+        }
+
+        .box-highlight {
+            background-color: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid var(--primary-color);
+            padding: 16px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+        }
+
+        .box-memory {
+            background-color: rgba(245, 158, 11, 0.1);
+            border-left: 4px solid var(--accent-yellow);
+            padding: 16px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+        }
+
+        .array-display {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .array-item {
+            width: 50px;
+            height: 50px;
+            background-color: #334155;
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .array-item.active {
+            background-color: var(--accent-yellow);
+            border-color: #d97706;
+            color: #000;
+        }
+
+        .array-item.sorted {
+            background-color: var(--accent-green);
+            border-color: #059669;
+        }
+
+        .array-item.pivot {
+            background-color: var(--accent-purple);
+            border-color: #7c3aed;
+        }
+
+        /* Table Design */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: #0f172a;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #1e293b;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        /* Footer / Navigation Controls */
+        footer {
+            background-color: rgba(15, 23, 42, 0.95);
+            border-top: 1px solid var(--border-color);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn:disabled {
+            background-color: #334155;
+            color: #64748b;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+            z-index: 1000;
+        }
+
+        .slide-select {
+            background-color: #1e293b;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* Tree Diagram */
+        .tree-container {
+            font-family: monospace;
+            white-space: pre;
+            background: #090d16;
+            padding: 16px;
+            border-radius: 8px;
+            line-height: 1.4;
+            color: #38bdf8;
+            overflow-x: auto;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: rgba(139, 92, 246, 0.2);
+            color: #a78bfa;
+            border: 1px solid #7c3aed;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+ <aside id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" style="display:inline-block; margin-bottom:15px; color:#38bdf8; text-decoration:none; font-size:0.9rem; font-weight:bold;">&larr; Về Menu Chính</a>
+         
+        </div>
+        <ul class="nav-list" id="navList">
+            <!-- Nav Items generated dynamically via JS -->
+        </ul>
+    </aside>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <header>
+        <div class="header-title">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Cấu Trúc Dữ Liệu & Giải Thuật</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px;">
+            <select class="slide-select" id="slideDropdown" onchange="jumpToSlide(this.value)">
+                <!-- Generated dynamically -->
+            </select>
+            <div class="slide-counter" id="slideCounter">Slide 16 / 52</div>
+        </div>
+    </header>
+
+    <main>
+	<!-- Slide 1 -->
+<div class="slide-container active" id="slide-1">
+    <div class="slide-header">
+        <i class="fa-solid fa-graduation-cap"></i> Giới thiệu Bài giảng
+    </div>
+    <div class="slide-content">
+        <h2>THUẬT TOÁN SẮP XẾP ĐƠN GIẢN</h2>
+        <p><strong>Nội dung trọng tâm:</strong> 2.1. Các giải thuật sắp xếp đơn giản (Selection Sort, Insertion Sort, Bubble Sort)</p>
+        <div class="box-highlight">
+            <i class="fa-solid fa-bullseye"></i> <strong>Mục tiêu bài học:</strong>
+            <ul style="margin-top: 8px; margin-bottom: 0;">
+                <li>Nắm vững tư tưởng và các bước thực hiện của 3 thuật toán sắp xếp cơ bản.</li>
+                <li>Phân tích và đánh giá được độ phức tạp thời gian <code>O(n²)</code>.</li>
+                <li>Biết cách triển khai mã nguồn và áp dụng vào bài toán thực tế.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide-container" id="slide-2">
+    <div class="slide-header">
+        <i class="fa-solid fa-book-open"></i>  Tổng quan về Sắp xếp
+    </div>
+    <div class="slide-content">
+        <p><strong>Sắp xếp (Sorting) là gì?</strong></p>
+        <p>Là quá trình tổ chức, sắp đặt lại các phần tử trong danh sách theo một thứ tự xác định (tăng dần hoặc giảm dần).</p>
+        <p><strong>Tại sao cần sắp xếp?</strong></p>
+        <ul>
+            <li>Tối ưu hóa các thao tác tìm kiếm (VD: Tìm kiếm nhị phân đạt độ phức tạp <code>O(log n)</code>).</li>
+            <li>Giúp hiển thị và xử lý dữ liệu một cách trực quan, khoa học.</li>
+        </ul>
+        <div class="box-highlight">
+            <i class="fa-solid fa-layer-group"></i> <strong>Phân loại cơ bản:</strong><br>
+            • Thuật toán đơn giản (<code>O(n²)</code>): Selection Sort, Insertion Sort, Bubble Sort.<br>
+            • Thuật toán nâng cao (<code>O(n log n)</code>): Quick Sort, Merge Sort, Heap Sort.
+        </div>
+    </div>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide-container" id="slide-3">
+    <div class="slide-header">
+        <i class="fa-solid fa-list-check"></i> Các giải thuật sắp xếp đơn giản
+    </div>
+    <div class="slide-content">
+        <p><strong>Đặc điểm chung của nhóm giải thuật đơn giản:</strong></p>
+        <ul>
+            <li>Ý tưởng trực quan, dễ hiểu, dễ cài đặt mã nguồn.</li>
+            <li>Phù hợp cho các tập dữ liệu có kích thước nhỏ ($N < 1000$).</li>
+            <li>Độ phức tạp thời gian trong trường hợp trung bình và xấu nhất đều là <code>O(N²)</code>.</li>
+        </ul>
+        <p><strong>3 Thuật toán cốt lõi:</strong></p>
+        <ol>
+            <li><strong>Selection Sort (Sắp xếp chọn):</strong> Tìm min/max và đưa về vị trí đúng.</li>
+            <li><strong>Insertion Sort (Sắp xếp chèn):</strong> Chèn phần tử vào đoạn đã sắp xếp.</li>
+            <li><strong>Bubble Sort (Sắp xếp nổi bọt):</strong> Đổi chỗ các phần tử kề nhau để phần tử lớn nhất "nổi" về cuối.</li>
+        </ol>
+    </div>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide-container" id="slide-4">
+    <div class="slide-header">
+        <i class="fa-solid fa-arrow-pointer"></i> Sắp xếp chọn (Selection Sort)
+    </div>
+    <div class="slide-content">
+        <p><strong>Tư tưởng giải thuật:</strong></p>
+        <ul>
+            <li>Chia mảng làm 2 phần: <em>Phần đã sắp xếp</em> (bên trái) và <em>Phần chưa sắp xếp</em> (bên phải).</li>
+            <li>Ở bước <code>i</code>, tìm phần tử <strong>nhỏ nhất</strong> trong phần chưa sắp xếp.</li>
+            <li>Tráo đổi vị trí phần tử nhỏ nhất đó với phần tử tại chỉ số <code>i</code>.</li>
+        </ul>
+        <p><strong>Minh họa ví dụ ban đầu:</strong></p>
+        <div class="array-display">
+            <div class="array-item">64</div>
+            <div class="array-item">25</div>
+            <div class="array-item">12</div>
+            <div class="array-item">22</div>
+            <div class="array-item">11</div>
+        </div>
+        <div class="box-highlight">
+            <i class="fa-solid fa-lightbulb"></i> Lần 1: Nhỏ nhất là <strong>11</strong> &rarr; Đổi chỗ 11 và 64 &rarr; Dãy: <code>11 | 25 12 22 64</code>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 5 -->
+<div class="slide-container" id="slide-5">
+    <div class="slide-header">
+        <i class="fa-solid fa-play"></i>  Selection Sort – Ví dụ từng bước
+    </div>
+    <div class="slide-content">
+        <p><strong>Dãy ban đầu:</strong></p>
+        <div class="array-display">
+            <div class="array-item">29</div>
+            <div class="array-item">10</div>
+            <div class="array-item">14</div>
+            <div class="array-item">37</div>
+            <div class="array-item">13</div>
+        </div>
+        <ul>
+            <li><strong>Bước 1 (i = 0):</strong> Min(29..13) = <strong>10</strong> &rarr; <span style="color: var(--accent-yellow)">Đổi chỗ (10, 29)</span>
+                <div style="margin-top:4px;">Dãy: <code>10 | 29  14  37  13</code></div>
+            </li>
+            <li><strong>Bước 2 (i = 1):</strong> Min(29..13) = <strong>13</strong> &rarr; <span style="color: var(--accent-yellow)">Đổi chỗ (13, 29)</span>
+                <div style="margin-top:4px;">Dãy: <code>10  13 | 14  37  29</code></div>
+            </li>
+            <li><strong>Bước 3 (i = 2):</strong> Min(14..29) = <strong>14</strong> &rarr; <span style="color: var(--accent-green)">Không đổi</span>
+                <div style="margin-top:4px;">Dãy: <code>10  13  14 | 37  29</code></div>
+            </li>
+            <li><strong>Bước 4 (i = 3):</strong> Min(37..29) = <strong>29</strong> &rarr; <span style="color: var(--accent-yellow)">Đổi chỗ (29, 37)</span>
+                <div style="margin-top:4px;">Dãy: <code>10  13  14  29  37</code></div>
+            </li>
+        </ul>
+        <div class="box-highlight">
+            <i class="fa-solid fa-check-circle"></i> <strong>Kết quả:</strong> Mảng đã được sắp xếp hoàn tất!
+        </div>
+    </div>
+</div>
+
+<!-- Slide 6 -->
+<div class="slide-container" id="slide-6">
+    <div class="slide-header">
+        <i class="fa-solid fa-code"></i> Selection Sort – Mã giả & Đánh giá
+    </div>
+    <div class="slide-content">
+        <p><strong>Mã giả (Pseudocode):</strong></p>
+        <pre><code>void selectionSort(int arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        int min_idx = i;
+        for (int j = i + 1; j < n; j++)
+            if (arr[j] < arr[min_idx]) min_idx = j;
+        swap(arr[i], arr[min_idx]);
+    }
+}</code></pre>
+        <div class="box-highlight">
+            <i class="fa-solid fa-chart-line"></i> <strong>Đánh giá hiệu năng:</strong><br>
+            • Số phép so sánh: <code>n(n - 1) / 2</code> &rarr; Độ phức tạp <code>O(n²)</code> trong mọi trường hợp.<br>
+            • Số phép đổi chỗ: Tối đa <code>n - 1</code> lần &rarr; <code>O(n)</code>.<br>
+            • Tính ổn định (Stability): <strong>Không ổn định</strong>.
+        </div>
+    </div>
+</div>
+
+<!-- Slide 7 -->
+<div class="slide-container" id="slide-7">
+    <div class="slide-header">
+        <i class="fa-solid fa-right-to-bracket"></i> Sắp xếp chèn (Insertion Sort)
+    </div>
+    <div class="slide-content">
+        <p><strong>Ý tưởng trực quan:</strong> Giống như cách sắp xếp các lá bài trên tay khi chơi bài.</p>
+        <p><strong>Các bước thực hiện:</strong></p>
+        <ul>
+            <li>Coi phần tử <code>arr[0]</code> là dãy đã sắp xếp gồm 1 phần tử.</li>
+            <li>Duyệt <code>i</code> từ 1 đến <code>n - 1</code>:
+                <ul>
+                    <li>Lưu giá trị <code>key = arr[i]</code>.</li>
+                    <li>Tìm vị trí thích hợp cho <code>key</code> trong đoạn <code>0</code> đến <code>i - 1</code> bằng cách dịch các phần tử lớn hơn sang phải.</li>
+                    <li>Chèn <code>key</code> vào vị trí trống.</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- Slide 8 -->
+<div class="slide-container" id="slide-8">
+    <div class="slide-header">
+        <i class="fa-solid fa-play"></i> Insertion Sort – Ví dụ từng bước
+    </div>
+    <div class="slide-content">
+        <p><strong>Dãy ban đầu:</strong></p>
+        <div class="array-display">
+            <div class="array-item">12</div>
+            <div class="array-item">11</div>
+            <div class="array-item">13</div>
+            <div class="array-item">5</div>
+            <div class="array-item">6</div>
+        </div>
+        <ul>
+            <li><strong>i = 1 (key = 11):</strong> 11 < 12 &rarr; <span style="color: var(--accent-yellow)">Dịch 12 sang phải, chèn 11</span>
+                <div style="margin-top:4px;">Dãy: <code>11  12  13  5  6</code></div>
+            </li>
+            <li><strong>i = 2 (key = 13):</strong> 13 > 12 &rarr; <span style="color: var(--accent-green)">Giữ nguyên vị trí</span>
+                <div style="margin-top:4px;">Dãy: <code>11  12  13  5  6</code></div>
+            </li>
+            <li><strong>i = 3 (key = 5):</strong> 5 < 13, 12, 11 &rarr; <span style="color: var(--accent-yellow)">Dịch 11, 12, 13, chèn 5</span>
+                <div style="margin-top:4px;">Dãy: <code>5  11  12  13  6</code></div>
+            </li>
+            <li><strong>i = 4 (key = 6):</strong> 6 < 13, 12, 11 &rarr; <span style="color: var(--accent-yellow)">Dịch 11, 12, 13, chèn 6</span>
+                <div style="margin-top:4px;">Dãy: <code>5  6  11  12  13</code></div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- Slide 9 -->
+<div class="slide-container" id="slide-9">
+    <div class="slide-header">
+        <i class="fa-solid fa-code"></i> Insertion Sort – Mã giả & Đánh giá
+    </div>
+    <div class="slide-content">
+        <p><strong>Mã giả (Pseudocode):</strong></p>
+        <pre><code>void insertionSort(int arr[], int n) {
+    for (int i = 1; i < n; i++) {
+        int key = arr[i], j = i - 1;
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+}</code></pre>
+        <div class="box-highlight">
+            <i class="fa-solid fa-chart-line"></i> <strong>Đánh giá hiệu năng:</strong><br>
+            • Trường hợp tốt nhất (mảng đã sắp xếp): <code>O(n)</code>.<br>
+            • Trường hợp xấu nhất (mảng ngược chiều): <code>O(n²)</code>.<br>
+            • Tính ổn định (Stability): <strong>Có ổn định</strong>.
+        </div>
+    </div>
+</div>
+
+<!-- Slide 10 -->
+<div class="slide-container" id="slide-10">
+    <div class="slide-header">
+        <i class="fa-solid fa-soap"></i>Sắp xếp nổi bọt (Bubble Sort)
+    </div>
+    <div class="slide-content">
+        <p><strong>Tư tưởng giải thuật:</strong></p>
+        <ul>
+            <li>Duyệt qua mảng và liên tục so sánh <strong>hai phần tử kề nhau</strong> (<code>arr[j]</code> và <code>arr[j+1]</code>).</li>
+            <li>Nếu phần tử trước lớn hơn phần tử sau &rarr; <strong>Tráo đổi (Swap)</strong> chúng.</li>
+            <li>Sau mỗi lượt duyệt, phần tử lớn nhất sẽ "nổi" về cuối đoạn chưa sắp xếp.</li>
+        </ul>
+        <p><strong>Dãy ban đầu:</strong></p>
+        <div class="array-display">
+            <div class="array-item">5</div>
+            <div class="array-item">1</div>
+            <div class="array-item">4</div>
+            <div class="array-item">2</div>
+            <div class="array-item">8</div>
+        </div>
+        <div class="box-highlight">
+            <i class="fa-solid fa-info-circle"></i> Quá trình lặp lại cho đến khi không còn phép đổi chỗ nào xảy ra.
+        </div>
+    </div>
+</div>
+
+<!-- Slide 11 -->
+<div class="slide-container" id="slide-11">
+    <div class="slide-header">
+        <i class="fa-solid fa-play"></i> Bubble Sort – Ví dụ từng bước (Lượt 1)
+    </div>
+    <div class="slide-content">
+        <p><strong>Dãy ban đầu:</strong></p>
+        <div class="array-display">
+            <div class="array-item">5</div>
+            <div class="array-item">1</div>
+            <div class="array-item">4</div>
+            <div class="array-item">2</div>
+            <div class="array-item">8</div>
+        </div>
+        <ul>
+            <li>So sánh <strong>5</strong> và <strong>1</strong>: 5 > 1 &rarr; <span style="color: var(--accent-yellow)">Đổi chỗ (1, 5)</span>
+                <div style="margin-top:4px;">Dãy: <code>1  5  4  2  8</code></div>
+            </li>
+            <li>So sánh <strong>5</strong> và <strong>4</strong>: 5 > 4 &rarr; <span style="color: var(--accent-yellow)">Đổi chỗ (4, 5)</span>
+                <div style="margin-top:4px;">Dãy: <code>1  4  5  2  8</code></div>
+            </li>
+            <li>So sánh <strong>5</strong> và <strong>2</strong>: 5 > 2 &rarr; <span style="color: var(--accent-yellow)">Đổi chỗ (2, 5)</span>
+                <div style="margin-top:4px;">Dãy: <code>1  4  2  5  8</code></div>
+            </li>
+            <li>So sánh <strong>5</strong> và <strong>8</strong>: 5 < 8 &rarr; <span style="color: var(--accent-green)">Không đổi</span>
+                <div style="margin-top:4px;">Dãy: <code>1  4  2  5  8</code></div>
+            </li>
+        </ul>
+        <div class="box-highlight">
+            <i class="fa-solid fa-check-circle"></i> <strong>Kết thúc lượt 1:</strong> <code>1 4 2 5 | 8</code> (Số 8 đã đứng đúng vị trí).
+        </div>
+    </div>
+</div>
+
+<!-- Slide 12 -->
+<div class="slide-container" id="slide-12">
+    <div class="slide-header">
+        <i class="fa-solid fa-code"></i>  Bubble Sort – Mã giả & Tối ưu hóa
+    </div>
+    <div class="slide-content">
+        <p><strong>Mã giả cài đặt (Đã tối ưu hóa):</strong></p>
+        <pre><code>void bubbleSort(int arr[], int n) {
+    bool swapped;
+    for (int i = 0; i < n - 1; i++) {
+        swapped = false;
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                swap(arr[j], arr[j + 1]);
+                swapped = true;
+            }
+        }
+        if (!swapped) break; // Mảng đã sắp xếp xong!
+    }
+}</code></pre>
+        <div class="box-highlight">
+            <i class="fa-solid fa-rocket"></i> <strong>Kỹ thuật tối ưu (Cờ <code>swapped</code>):</strong><br>
+            Giúp phát hiện mảng đã sắp xếp sớm và dừng chương trình, giảm thời gian trường hợp tốt nhất xuống <code>O(n)</code>.
+        </div>
+    </div>
+</div>
+        <!-- Slide 16 -->
+        <div class="slide-container active" id="slide-16">
+            <div class="slide-header">
+                <i class="fa-solid fa-play"></i> Bubble Sort – Ví dụ
+            </div>
+            <div class="slide-content">
+                <p><strong>Dãy ban đầu:</strong></p>
+                <div class="array-display">
+                    <div class="array-item">7</div>
+                    <div class="array-item">3</div>
+                    <div class="array-item">9</div>
+                    <div class="array-item">2</div>
+                    <div class="array-item">5</div>
+                </div>
+                <ul>
+                    <li>So sánh <strong>7</strong> và <strong>3</strong>: 7 > 3 &rarr; <span style="color: var(--accent-yellow)">Đổi chỗ (3, 7)</span>
+                        <div style="margin-top:4px;">Dãy: <code>3  7  9  2  5</code></div>
+                    </li>
+                    <li>So sánh <strong>7</strong> và <strong>9</strong>: 7 < 9 &rarr; <span style="color: var(--accent-green)">Không đổi</span>
+                        <div style="margin-top:4px;">Dãy: <code>3  7  9  2  5</code></div>
+                    </li>
+                    <li>So sánh <strong>9</strong> và <strong>2</strong>: 9 > 2 &rarr; <span style="color: var(--accent-yellow)">Đổi chỗ (2, 9)</span>
+                        <div style="margin-top:4px;">Dãy: <code>3  7  2  9  5</code></div>
+                    </li>
+                    <li>So sánh <strong>9</strong> và <strong>5</strong>: 9 > 5 &rarr; <span style="color: var(--accent-yellow)">Đổi chỗ (5, 9)</span>
+                        <div style="margin-top:4px;">Dãy: <code>3  7  2  5  9</code></div>
+                    </li>
+                </ul>
+                <div class="box-highlight">
+                    <i class="fa-solid fa-check-circle"></i> <strong>Kết thúc lượt 1:</strong> <code>3 7 2 5 | 9</code><br>
+                    Phần tử <strong>9</strong> lớn nhất đã về đúng vị trí cuối cùng.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 17 -->
+        <div class="slide-container" id="slide-17">
+            <div class="slide-header">
+                <i class="fa-solid fa-forward"></i> Bubble Sort – Các lượt tiếp theo
+            </div>
+            <div class="slide-content">
+                <p>Sau lượt 1: <code>3 7 2 5 | 9</code></p>
+                
+                <p><strong>Lượt 2:</strong> Xử lý phần chưa sắp xếp <code>[3 7 2 5]</code></p>
+                <ul>
+                    <li>3 & 7 &rarr; Không đổi</li>
+                    <li>7 & 2 &rarr; Đổi &rarr; <code>3 2 7 5</code></li>
+                    <li>7 & 5 &rarr; Đổi &rarr; <code>3 2 5 7</code></li>
+                </ul>
+                <p>Sau khi xử lý lượt 2: <code>3 2 5 7 | 9</code></p>
+
+                <p style="margin-top: 12px;"><strong>Lượt 3:</strong> Xử lý <code>[3 2 5]</code> &rarr; Sau khi đổi chỗ 3 & 2: <code>2 3 5 | 7 9</code></p>
+                
+                <div class="box-highlight" style="margin-top:16px;">
+                    <strong>Kết quả cuối cùng:</strong>
+                    <div class="array-display">
+                        <div class="array-item sorted">2</div>
+                        <div class="array-item sorted">3</div>
+                        <div class="array-item sorted">5</div>
+                        <div class="array-item sorted">7</div>
+                        <div class="array-item sorted">9</div>
+                    </div>
+                </div>
+
+                <div class="box-memory">
+                    <i class="fa-solid fa-brain"></i> <strong>Cách nhớ Bubble Sort:</strong><br>
+                    So sánh hai phần tử cạnh nhau &rarr; Đổi nếu sai thứ tự &rarr; Phần tử lớn dần "nổi lên" ở cuối dãy.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 18 -->
+        <div class="slide-container" id="slide-18">
+            <div class="slide-header">
+                <i class="fa-code fa-solid"></i> Bubble Sort
+            </div>
+            <div class="slide-content">
+                <p><strong>Cài đặt cơ bản:</strong></p>
+                <div class="code-block"><pre><code class="language-cpp">void bubbleSort(int a[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (a[j] > a[j + 1]) {
+                swap(a[j], a[j + 1]);
+            }
+        }
+    }
+}</code></pre></div>
+
+                <p><strong>Cải tiến (Dừng sớm nếu dãy đã sắp xếp):</strong></p>
+                <div class="code-block"><pre><code class="language-cpp">bool swapped;
+for (int i = 0; i < n - 1; i++) {
+    swapped = false;
+    for (int j = 0; j < n - i - 1; j++) {
+        if (a[j] > a[j + 1]) {
+            swap(a[j], a[j + 1]);
+            swapped = true;
+        }
+    }
+    if (!swapped) break; // Nếu không có phép đổi chỗ nào -> Dữ liệu đã sắp xếp
+}</code></pre></div>
+            </div>
+        </div>
+
+        <!-- Slide 19 -->
+        <div class="slide-container" id="slide-19">
+            <div class="slide-header">
+                <i class="fa-solid fa-table"></i> So sánh 3 Thuật toán Đơn giản
+            </div>
+            <div class="slide-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Thuật toán</th>
+                            <th>Ý tưởng chính</th>
+                            <th>Độ phức tạp</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Selection Sort</strong></td>
+                            <td>Chọn phần tử nhỏ nhất đưa lên đầu</td>
+                            <td>O(n²)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Insertion Sort</strong></td>
+                            <td>Chèn vào phần đã được sắp xếp</td>
+                            <td>O(n²)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bubble Sort</strong></td>
+                            <td>Đổi chỗ các phần tử kề nhau</td>
+                            <td>O(n²)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="box-memory" style="margin-top: 24px;">
+                    <i class="fa-solid fa-key"></i> <strong>Mẹo nhớ nhanh:</strong>
+                    <ul style="margin-top: 8px;">
+                        <li>Selection &rarr; <strong>CHỌN</strong></li>
+                        <li>Insertion &rarr; <strong>CHÈN</strong></li>
+                        <li>Bubble &rarr; <strong>ĐỔI CẠNH NHAU</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Header 2.2 -->
+        <div class="slide-container" id="slide-sec2">
+            <div class="slide-header">
+                <i class="fa-solid fa-layer-group"></i> Chương 2.2: Các Giải Thuật Sắp Xếp Nhanh
+            </div>
+            <div class="slide-content" style="text-align: center; padding-top: 40px;">
+                <span class="section-badge">PHẦN NÂNG CAO</span>
+                <h2 style="font-size: 2.2rem; color: #fff; margin-bottom: 20px;">2.2.1 SẮP XẾP NHANH (QUICK SORT)</h2>
+                <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">Tìm hiểu về thuật toán sắp xếp dựa trên tư tưởng Chia để trị (Divide and Conquer) cực kỳ hiệu quả trong thực tế.</p>
+            </div>
+        </div>
+
+        <!-- Slide 20 -->
+        <div class="slide-container" id="slide-20">
+            <div class="slide-header">
+                <i class="fa-solid fa-bolt"></i> Tại sao cần Quick Sort?
+            </div>
+            <div class="slide-content">
+                <div class="box-highlight" style="border-left-color: #ef4444; background: rgba(239, 68, 68, 0.1);">
+                    <i class="fa-solid fa-triangle-exclamation" style="color: #ef4444;"></i> <strong>Vấn đề:</strong><br>
+                    Nếu dãy có <strong>1.000.000 phần tử</strong>, các thuật toán $O(n^2)$ thực hiện khoảng $10^{12}$ phép toán &rarr; Rất chậm!
+                </div>
+                <p>Ta cần giải thuật hiệu quả hơn &rarr; <strong>Quick Sort</strong>.</p>
+                
+                <div class="box-highlight" style="margin-top: 24px;">
+                    <i class="fa-solid fa-sitemap"></i> <strong>Ý tưởng cốt lõi:</strong><br>
+                    Sử dụng nguyên lý <strong>Chia để trị (Divide and Conquer)</strong>:
+                    <ol style="margin-top: 8px;">
+                        <li>Chia bài toán lớn thành các bài toán con nhỏ hơn.</li>
+                        <li>Giải quyết bài toán con.</li>
+                        <li>Tổng hợp kết quả.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 21 -->
+        <div class="slide-container" id="slide-21">
+            <div class="slide-header">
+                <i class="fa-solid fa-filter"></i> Ý tưởng Quick Sort
+            </div>
+            <div class="slide-content">
+                <p>1. Chọn một phần tử làm <strong>Pivot (Chốt)</strong>.</p>
+                <p>2. Phân hoạch dãy thành 2 phần:</p>
+                <div class="tree-container" style="text-align: center; font-size: 1.1rem;">
+Các phần tử < Pivot   |   PIVOT   |   Các phần tử > Pivot
+                </div>
+
+                <p style="margin-top: 20px;"><strong>Ví dụ:</strong> Dãy <code>7  3  9  2  5</code></p>
+                <ul>
+                    <li>Chọn <code>pivot = 5</code></li>
+                    <li>Phân hoạch thành: <code>[3  2]  |  5  |  [7  9]</code></li>
+                    <li>Tiếp tục đệ quy Quick Sort với hai nửa <code>[3 2]</code> và <code>[7 9]</code>.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 22 -->
+        <div class="slide-container" id="slide-22">
+            <div class="slide-header">
+                <i class="fa-solid fa-list-check"></i> Quick Sort – Các bước chi tiết
+            </div>
+            <div class="slide-content">
+                <p>Dãy: <code>7  3  9  2  5</code> (Chọn Pivot = 5)</p>
+                <ol>
+                    <li>Phân hoạch: <code>[3 2] | 5 | [7 9]</code></li>
+                    <li>Xử lý bên trái <code>[3 2]</code>:
+                        <ul>
+                            <li>Chọn pivot = 2 &rarr; Phân hoạch: <code>| 2 | [3]</code></li>
+                        </ul>
+                    </li>
+                    <li>Xử lý bên phải <code>[7 9]</code>:
+                        <ul>
+                            <li>Chọn pivot = 9 (hoặc 7) &rarr; Kết quả: <code>[7] | 9 |</code></li>
+                        </ul>
+                    </li>
+                </ol>
+                
+                <div class="box-highlight" style="margin-top:20px;">
+                    <i class="fa-solid fa-lightbulb"></i> <strong>Tư tưởng quan trọng:</strong><br>
+                    Không sắp xếp toàn bộ dãy cùng một lúc, mà liên tục chia nhỏ dãy thành các bài toán con đơn giản hơn.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 23 -->
+        <div class="slide-container" id="slide-23">
+            <div class="slide-header">
+                <i class="fa-solid fa-diagram-project"></i> Quick Sort – Sơ đồ tư duy
+            </div>
+            <div class="slide-content" style="display:flex; justify-content:center; align-items:center;">
+                <div class="tree-container">
+              [7  3  9  2  5]
+                    |
+              Chọn pivot = 5
+                    |
+          ---------------------
+          |                   |
+       [3  2]               [7  9]
+          |                   |
+      Quick Sort          Quick Sort
+          |                   |
+        [2  3]              [7  9]
+          \                /
+           \              /
+            [2  3  5  7  9]
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 24 -->
+        <div class="slide-container" id="slide-24">
+            <div class="slide-header">
+                <i class="fa-code fa-solid"></i>  Quick Sort
+            </div>
+            <div class="slide-content">
+                <div class="code-block"><pre><code class="language-cpp">int partition(int a[], int left, int right) {
+    int pivot = a[right];
+    int i = left - 1;
+    for (int j = left; j < right; j++) {
+        if (a[j] < pivot) {
+            i++;
+            swap(a[i], a[j]);
+        }
+    }
+    swap(a[i + 1], a[right]);
+    return i + 1;
+}
+
+void quickSort(int a[], int left, int right) {
+    if (left < right) {
+        int p = partition(a, left, right);
+        quickSort(a, left, p - 1);  // Bên trái pivot
+        quickSort(a, p + 1, right); // Bên phải pivot
+    }
+}</code></pre></div>
+            </div>
+        </div>
+
+        <!-- Slide 25 -->
+        <div class="slide-container" id="slide-25">
+            <div class="slide-header">
+                <i class="fa-solid fa-gauge-high"></i> Độ phức tạp Quick Sort
+            </div>
+            <div class="slide-content">
+                <ul>
+                    <li><strong>Trường hợp trung bình:</strong> $O(n \log n)$</li>
+                    <li><strong>Trường hợp xấu nhất:</strong> $O(n^2)$ (xảy ra khi chọn pivot lệch làm phân hoạch không cân bằng, ví dụ dãy đã sắp xếp sẵn).</li>
+                </ul>
+
+                <div class="box-highlight" style="margin-top: 24px;">
+                    <i class="fa-solid fa-circle-info"></i> <strong>Ý nghĩa thực tế:</strong><br>
+                    Dù có độ phức tạp trường hợp xấu nhất là $O(n^2)$, Quick Sort thực tế chạy rất nhanh do hệ số hằng số nhỏ và bộ nhớ cache tối ưu.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 26 -->
+        <div class="slide-container" id="slide-26">
+            <div class="slide-header">
+                <i class="fa-solid fa-code-merge"></i> Slide 26. Ý tưởng Merge Sort
+            </div>
+            <div class="slide-content">
+                <p><strong>Merge Sort (Sắp xếp trộn)</strong> cũng sử dụng nguyên lý <em>Chia để trị</em>:</p>
+                <ol>
+                    <li><strong>Chia:</strong> Chia dãy thành 2 nửa bằng nhau.</li>
+                    <li><strong>Đệ quy:</strong> Tiếp tục chia nhỏ cho đến khi mỗi nhóm chỉ còn 1 phần tử (dãy 1 phần tử coi như đã sắp xếp).</li>
+                    <li><strong>Trộn (Merge):</strong> Trộn các nhóm đã sắp xếp lại với nhau theo đúng thứ tự.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Slide 27 -->
+        <div class="slide-container" id="slide-27">
+            <div class="slide-header">
+                <i class="fa-solid fa-sitemap"></i> Slide 27. Merge Sort – Ví dụ Chia
+            </div>
+            <div class="slide-content">
+                <p>Dãy ban đầu: <code>7  3  9  2  5  8  1  6</code></p>
+                <div class="tree-container">
+Chia 1:     7  3  9  2  |  5  8  1  6
+
+Chia 2:   7  3 | 9  2  :  5  8 | 1  6
+
+Chia 3:  7 | 3 | 9 | 2 : 5 | 8 | 1 | 6  (Mỗi nhóm 1 phần tử)
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 28 -->
+        <div class="slide-container" id="slide-28">
+            <div class="slide-header">
+                <i class="fa-solid fa-object-group"></i> Slide 28. Merge Sort – Quá trình Trộn
+            </div>
+            <div class="slide-content">
+                <p>Trộn từng cặp từ dưới lên:</p>
+                <ul>
+                    <li>Trộn <code>7 | 3</code> &rarr; <code>3  7</code></li>
+                    <li>Trộn <code>9 | 2</code> &rarr; <code>2  9</code></li>
+                    <li>Trộn <code>[3 7]</code> và <code>[2 9]</code> &rarr; <code>2  3  7  9</code></li>
+                </ul>
+                <p>Thực hiện tương tự với nửa còn lại: <code>[1 5 6 8]</code></p>
+                <p><strong>Cuối cùng:</strong> Trộn <code>[2 3 7 9]</code> và <code>[1 5 6 8]</code> &rarr; <code>1 2 3 5 6 7 8 9</code></p>
+            </div>
+        </div>
+
+        <!-- Slide 29 -->
+        <div class="slide-container" id="slide-29">
+            <div class="slide-header">
+                <i class="fa-solid fa-code-compare"></i> Slide 29. Cách Trộn hai dãy đã sắp xếp
+            </div>
+            <div class="slide-content">
+                <p>Giả sử cần trộn $A = [2, 7, 9]$ và $B = [3, 5, 8]$:</p>
+                <ul>
+                    <li>So sánh phần tử đầu: $2 < 3$ &rarr; Lấy <strong>2</strong></li>
+                    <li>So sánh tiếp: $7 > 3$ &rarr; Lấy <strong>3</strong></li>
+                    <li>So sánh tiếp: $7 > 5$ &rarr; Lấy <strong>5</strong></li>
+                    <li>So sánh tiếp: $7 < 8$ &rarr; Lấy <strong>7</strong></li>
+                    <li>Còn lại $8, 9$ &rarr; Lấy lần lượt <strong>8, 9</strong></li>
+                </ul>
+                <div class="box-highlight">
+                    <strong>Kết quả:</strong> <code>2  3  5  7  8  9</code><br>
+                    <em>Tư tưởng: Hai dãy đã có thứ tự &rarr; Chỉ cần so sánh 2 phần tử đầu của mỗi dãy.</em>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 30 -->
+        <div class="slide-container" id="slide-30">
+            <div class="slide-header">
+                <i class="fa-code fa-solid"></i> Slide 30. C++ – Merge Sort
+            </div>
+            <div class="slide-content">
+                <div class="code-block"><pre><code class="language-cpp">void merge(int a[], int left, int mid, int right) {
+    // Trộn hai nửa đã sắp xếp: a[left..mid] và a[mid+1..right]
+}
+
+void mergeSort(int a[], int left, int right) {
+    if (left < right) {
+        int mid = left + (right - left) / 2;
+        mergeSort(a, left, mid);      // Chia bên trái
+        mergeSort(a, mid + 1, right); // Chia bên phải
+        merge(a, left, mid, right);   // Trộn lại
+    }
+}</code></pre></div>
+            </div>
+        </div>
+
+        <!-- Slide 31 -->
+        <div class="slide-container" id="slide-31">
+            <div class="slide-header">
+                <i class="fa-solid fa-chart-line"></i> Slide 31. Độ phức tạp Merge Sort
+            </div>
+            <div class="slide-content">
+                <p>Độ phức tạp thời gian: <strong style="color:var(--accent-green)">$O(n \log n)$</strong> trong mọi trường hợp.</p>
+                
+                <div style="display: flex; gap: 16px; margin-top: 20px;">
+                    <div class="box-highlight" style="flex:1; border-left-color: var(--accent-green);">
+                        <strong><i class="fa-solid fa-thumbs-up"></i> Ưu điểm:</strong>
+                        <ul style="margin-top:8px; margin-left:16px;">
+                            <li>Hiệu quả cao với dữ liệu lớn.</li>
+                            <li>Tốc độ ổn định $O(n \log n)$.</li>
+                        </ul>
+                    </div>
+                    <div class="box-highlight" style="flex:1; border-left-color: #ef4444;">
+                        <strong><i class="fa-solid fa-thumbs-down"></i> Nhược điểm:</strong>
+                        <ul style="margin-top:8px; margin-left:16px;">
+                            <li>Tốn thêm bộ nhớ phụ cho mảng trung gian khi trộn $O(n)$.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 32 -->
+        <div class="slide-container" id="slide-32">
+            <div class="slide-header">
+                <i class="fa-solid fa-table-list"></i> Slide 32. So sánh 5 Thuật toán Sắp xếp
+            </div>
+            <div class="slide-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Thuật toán</th>
+                            <th>Ý tưởng</th>
+                            <th>Độ phức tạp</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Selection</td><td>Chọn phần tử nhỏ nhất</td><td>$O(n^2)$</td></tr>
+                        <tr><td>Insertion</td><td>Chèn phần tử vào vị trí đúng</td><td>$O(n^2)$</td></tr>
+                        <tr><td>Bubble</td><td>Đổi chỗ 2 phần tử kề nhau</td><td>$O(n^2)$</td></tr>
+                        <tr><td>Quick Sort</td><td>Chọn Pivot, phân hoạch</td><td>$O(n \log n)$ (TB)</td></tr>
+                        <tr><td>Merge Sort</td><td>Chia đôi và trộn</td><td>$O(n \log n)$</td></tr>
+                    </tbody>
+                </table>
+                <div class="box-memory">
+                    <i class="fa-solid fa-lightbulb"></i> <strong>Khuyên dùng:</strong><br>
+                    - Dữ liệu nhỏ ($n < 50$): Selection / Insertion / Bubble.<br>
+                    - Dữ liệu lớn: Quick Sort / Merge Sort.
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Header 2.3 -->
+        <div class="slide-container" id="slide-sec3">
+            <div class="slide-header">
+                <i class="fa-solid fa-magnifying-glass"></i> Chương 2.3: Tìm Kiếm Dữ Liệu
+            </div>
+            <div class="slide-content" style="text-align: center; padding-top: 40px;">
+                <span class="section-badge">TÌM KIẾM DỮ LIỆU</span>
+                <h2 style="font-size: 2.2rem; color: #fff; margin-bottom: 20px;">2.3 TÌM KIẾM (SEARCHING)</h2>
+                <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">Các giải thuật tìm kiếm phổ biến: Tìm kiếm Tuần tự (Linear Search) và Tìm kiếm Nhị phân (Binary Search).</p>
+            </div>
+        </div>
+
+        <!-- Slide 33 -->
+        <div class="slide-container" id="slide-33">
+            <div class="slide-header">
+                <i class="fa-solid fa-magnifying-glass"></i> Slide 33. Tìm kiếm là gì?
+            </div>
+            <div class="slide-content">
+                <p><strong>Tìm kiếm (Searching)</strong> là quá trình xác định một phần tử có tồn tại trong tập dữ liệu hay không và trả về vị trí của nó.</p>
+                
+                <p style="margin-top:20px;"><strong>Ví dụ:</strong> Dãy <code>12  5  8  20  7</code></p>
+                <ul>
+                    <li>Tìm <code>20</code> &rarr; <span style="color: var(--accent-green);">Tìm thấy tại vị trí index 3.</span></li>
+                    <li>Tìm <code>15</code> &rarr; <span style="color: #ef4444;">Không tìm thấy.</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 34 -->
+        <div class="slide-container" id="slide-34">
+            <div class="slide-header">
+                <i class="fa-solid fa-arrows-split-up-and-left"></i> Slide 34. Hai Phương pháp Tìm kiếm
+            </div>
+            <div class="slide-content">
+                <div class="box-highlight">
+                    <strong>1. Tìm kiếm tuần tự (Sequential / Linear Search)</strong><br>
+                    Kiểm tra lần lượt từng phần tử từ đầu đến cuối dãy. Dùng cho dữ liệu bất kỳ.
+                </div>
+
+                <div class="box-highlight" style="border-left-color: var(--accent-purple);">
+                    <strong>2. Tìm kiếm nhị phân (Binary Search)</strong><br>
+                    <span style="color: var(--accent-yellow);">Yêu cầu: Dữ liệu phải được sắp xếp trước.</span><br>
+                    Chia đôi phạm vi tìm kiếm sau mỗi bước.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 35 -->
+        <div class="slide-container" id="slide-35">
+            <div class="slide-header">
+                <i class="fa-solid fa-list-ol"></i> Slide 35. Ý tưởng Sequential Search
+            </div>
+            <div class="slide-content">
+                <p>Dãy: <code>7  3  9  2  5</code>. Cần tìm <code>9</code>.</p>
+                <ul>
+                    <li><strong>Bước 1:</strong> $7 
+eq 9$ &rarr; Tiếp tục</li>
+                    <li><strong>Bước 2:</strong> $3 
+eq 9$ &rarr; Tiếp tục</li>
+                    <li><strong>Bước 3:</strong> $9 = 9$ &rarr; <strong style="color: var(--accent-green)">Tìm thấy!</strong> Trả về vị trí 2.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 36 -->
+        <div class="slide-container" id="slide-36">
+            <div class="slide-header">
+                <i class="fa-solid fa-gears"></i> Slide 36. Giải thuật Tìm kiếm Tuần tự
+            </div>
+            <div class="slide-content">
+                <p><strong>Mã giả (Pseudocode):</strong></p>
+                <div class="code-block"><pre>For i = 0 đến n - 1:
+    Nếu A[i] == x:
+        Trả về i (Vị trí)
+
+Trả về -1 (Không tìm thấy)</pre></div>
+            </div>
+        </div>
+
+        <!-- Slide 37 -->
+        <div class="slide-container" id="slide-37">
+            <div class="slide-header">
+                <i class="fa-code fa-solid"></i> Slide 37. C++ – Tìm kiếm Tuần tự
+            </div>
+            <div class="slide-content">
+                <div class="code-block"><pre><code class="language-cpp">int linearSearch(int a[], int n, int x) {
+    for (int i = 0; i < n; i++) {
+        if (a[i] == x)
+            return i; // Tìm thấy
+    }
+    return -1; // Không tìm thấy
+}
+
+// Sử dụng:
+int a[] = {7, 3, 9, 2, 5};
+int pos = linearSearch(a, 5, 9); // pos = 2</code></pre></div>
+            </div>
+        </div>
+
+        <!-- Slide 38 -->
+        <div class="slide-container" id="slide-38">
+            <div class="slide-header">
+                <i class="fa-solid fa-chart-simple"></i> Slide 38. Độ phức tạp Tìm kiếm Tuần tự
+            </div>
+            <div class="slide-content">
+                <ul>
+                    <li><strong>Trường hợp tốt nhất:</strong> $O(1)$ (Phần tử ở ngay vị trí đầu tiên).</li>
+                    <li><strong>Trường hợp xấu nhất:</strong> $O(n)$ (Phần tử nằm ở cuối hoặc không có trong dãy).</li>
+                </ul>
+
+                <div class="box-highlight" style="margin-top: 24px;">
+                    <i class="fa-solid fa-check"></i> <strong>Ưu điểm lớn nhất:</strong><br>
+                    Rất đơn giản, áp dụng được cho mọi mảng mà <strong>không cần sắp xếp trước</strong>.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 39 -->
+        <div class="slide-container" id="slide-39">
+            <div class="slide-header">
+                <i class="fa-solid fa-triangle-exclamation"></i> Slide 39. Điều kiện của Binary Search
+            </div>
+            <div class="slide-content">
+                <div class="box-highlight" style="border-left-color: #ef4444; background: rgba(239, 68, 68, 0.1);">
+                    <h3 style="color: #ef4444; margin-bottom: 8px;"><i class="fa-solid fa-lock"></i> ĐIỀU KIỆN TIÊN QUYẾT:</h3>
+                    Dữ liệu <strong>BẮT BUỘC ĐÃ ĐƯỢC SẮP XẾP</strong> (Tăng dần hoặc giảm dần).
+                </div>
+                
+                <p style="margin-top: 20px;">Ví dụ dãy hợp lệ: <code>2  5  7  8  12  20  25</code></p>
+                <p>Không áp dụng trực tiếp cho: <code>7  2  20  5  12  8  25</code></p>
+            </div>
+        </div>
+
+        <!-- Slide 40 -->
+        <div class="slide-container" id="slide-40">
+            <div class="slide-header">
+                <i class="fa-solid fa-bullseye"></i> Slide 40. Ý tưởng Binary Search
+            </div>
+            <div class="slide-content">
+                <p>Tìm <code>20</code> trong dãy đã sắp xếp: <code>2  5  7  8  12  20  25</code></p>
+                <ul>
+                    <li>Xét phần tử giữa: <code>8</code></li>
+                    <li>So sánh: $20 > 8$ &rarr; Vì dãy đã sắp xếp, 20 chắc chắn chỉ nằm bên phải số 8.</li>
+                    <li><strong>Bỏ toàn bộ nửa trái!</strong> Phạm vi mới: <code>12  20  25</code></li>
+                    <li>Xét giữa mới: <code>20</code> &rarr; <strong>Tìm thấy!</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 41 -->
+        <div class="slide-container" id="slide-41">
+            <div class="slide-header">
+                <i class="fa-solid fa-shoe-prints"></i> Slide 41. Binary Search – Từng bước
+            </div>
+            <div class="slide-content">
+                <p>Tìm $x = 20$ trong <code>[2, 5, 7, 8, 12, 20, 25]</code></p>
+                <ul>
+                    <li><strong>Bước 1:</strong> $Mid = 8$. Do $20 > 8 \implies$ Tìm bên phải.</li>
+                    <li><strong>Bước 2:</strong> Phạm vi <code>[12, 20, 25]</code>. $Mid = 20$.</li>
+                    <li>Do $20 = 20 \implies$ <strong style="color: var(--accent-green);">Tìm thấy!</strong></li>
+                </ul>
+
+                <div class="box-highlight">
+                    <i class="fa-solid fa-scissors"></i> Mỗi bước tìm kiếm loại bỏ bớt <strong>một nửa</strong> số phần tử!
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 42 -->
+        <div class="slide-container" id="slide-42">
+            <div class="slide-header">
+                <i class="fa-solid fa-xmark"></i> Slide 42. Binary Search – Ví dụ không tìm thấy
+            </div>
+            <div class="slide-content">
+                <p>Tìm $x = 10$ trong <code>2  5  7  8  12  20  25</code></p>
+                <ul>
+                    <li>$Mid = 8$, $10 > 8 \implies$ Xét bên phải: <code>[12, 20, 25]</code></li>
+                    <li>$Mid = 20$, $10 < 20 \implies$ Xét bên trái: <code>[12]</code></li>
+                    <li>$Mid = 12$, $10 < 12 \implies$ Không còn phần tử.</li>
+                </ul>
+                <p><strong style="color: #ef4444;">Kết luận: Không tìm thấy!</strong></p>
+            </div>
+        </div>
+
+        <!-- Slide 43 -->
+        <div class="slide-container" id="slide-43">
+            <div class="slide-header">
+                <i class="fa-solid fa-sliders"></i> Slide 43. Giải thuật Binary Search
+            </div>
+            <div class="slide-content">
+                <p>Sử dụng 3 biến con trỏ: <code>left</code>, <code>right</code>, <code>mid</code>.</p>
+                <div class="code-block"><pre>left = 0, right = n - 1
+Lặp khi left <= right:
+    mid = (left + right) / 2
+    Nếu A[mid] == x -> Trả về mid
+    Nếu x < A[mid]  -> right = mid - 1 (Tìm bên trái)
+    Nếu x > A[mid]  -> left = mid + 1  (Tìm bên phải)
+
+Trả về -1</pre></div>
+            </div>
+        </div>
+
+        <!-- Slide 44 -->
+        <div class="slide-container" id="slide-44">
+            <div class="slide-header">
+                <i class="fa-code fa-solid"></i> Slide 44. C++ – Binary Search
+            </div>
+            <div class="slide-content">
+                <div class="code-block"><pre><code class="language-cpp">int binarySearch(int a[], int n, int x) {
+    int left = 0, right = n - 1;
+    while (left <= right) {
+        int mid = left + (right - left) / 2;
+        if (a[mid] == x)
+            return mid;
+        if (x < a[mid])
+            right = mid - 1;
+        else
+            left = mid + 1;
+    }
+    return -1;
+}</code></pre></div>
+                <div class="box-memory">
+                    <i class="fa-solid fa-brain"></i> <strong>Cách nhớ nhanh:</strong> GIỮA &rarr; SO SÁNH &rarr; BỎ NỬA &rarr; LẶP LẠI
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 45 -->
+        <div class="slide-container" id="slide-45">
+            <div class="slide-header">
+                <i class="fa-solid fa-arrow-trend-down"></i> Slide 45. Độ phức tạp Binary Search
+            </div>
+            <div class="slide-content">
+                <p>Độ phức tạp thời gian: <strong style="color: var(--accent-green);">$O(\log n)$</strong></p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Số phần tử ($N$)</th>
+                            <th>Tuần tự ($O(n)$)</th>
+                            <th>Nhị phân ($O(\log n)$)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>10</td><td>10 lần</td><td>~ 4 lần</td></tr>
+                        <tr><td>1.000</td><td>1.000 lần</td><td>~ 10 lần</td></tr>
+                        <tr><td>1.000.000</td><td>1.000.000 lần</td><td>~ 20 lần</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 46 -->
+        <div class="slide-container" id="slide-46">
+            <div class="slide-header">
+                <i class="fa-solid fa-scale-balanced"></i> Slide 46. So sánh Linear & Binary Search
+            </div>
+            <div class="slide-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tiêu chí</th>
+                            <th>Tuần tự</th>
+                            <th>Nhị phân</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Cần sắp xếp?</td><td>Không</td><td>Có</td></tr>
+                        <tr><td>Ý tưởng</td><td>Kiểm tra lần lượt</td><td>Chia đôi phạm vi</td></tr>
+                        <tr><td>Độ phức tạp</td><td>$O(n)$</td><td>$O(\log n)$</td></tr>
+                        <tr><td>Dữ liệu lớn</td><td>Chậm</td><td>Cực kỳ nhanh</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 47 -->
+        <div class="slide-container" id="slide-47">
+            <div class="slide-header">
+                <i class="fa-solid fa-network-wired"></i> Slide 47. Mối quan hệ Sắp xếp & Tìm kiếm
+            </div>
+            <div class="slide-content">
+                <p>Thực tế có 1.000.000 hồ sơ. Cần tìm kiếm nhiều lần:</p>
+                <ul>
+                    <li><strong>Cách 1:</strong> Tìm trực tiếp bằng Linear Search &rarr; $O(n)$ mỗi lần tìm.</li>
+                    <li><strong>Cách 2:</strong> Sắp xếp 1 lần ($O(n \log n)$) rồi tìm bằng Binary Search ($O(\log n)$).</li>
+                </ul>
+
+                <div class="box-highlight">
+                    <i class="fa-solid fa-lightbulb"></i> <strong>Tư duy thuật toán:</strong><br>
+                    Chi phí sắp xếp ban đầu hoàn toàn đáng giá nếu hệ thống cần thực hiện thao tác tìm kiếm nhiều lần!
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 48 -->
+        <div class="slide-container" id="slide-48">
+            <div class="slide-header">
+                <i class="fa-solid fa-pen-to-square"></i> Slide 48. Bài tập 1 – Sắp xếp Cơ bản
+            </div>
+            <div class="slide-content">
+                <p>Cho mảng $A = [8, 3, 6, 1, 5]$</p>
+                <div class="box-highlight">
+                    <strong>Yêu cầu:</strong>
+                    <ol>
+                        <li>Thực hiện Selection Sort bằng tay.</li>
+                        <li>Thực hiện Insertion Sort bằng tay.</li>
+                        <li>Thực hiện Bubble Sort bằng tay.</li>
+                        <li>Đếm số lần đổi chỗ của mỗi thuật toán.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 49 -->
+        <div class="slide-container" id="slide-49">
+            <div class="slide-header">
+                <i class="fa-solid fa-pen-to-square"></i> Slide 49. Bài tập 2 – Quick Sort
+            </div>
+            <div class="slide-content">
+                <p>Cho $A = [8, 3, 6, 1, 5, 9, 2]$</p>
+                <div class="box-highlight">
+                    <strong>Yêu cầu:</strong>
+                    <ol>
+                        <li>Chọn phần tử cuối làm Pivot.</li>
+                        <li>Thực hiện phân hoạch từng bước.</li>
+                        <li>Viết ra 2 dãy con và tiếp tục đệ quy.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 50 -->
+        <div class="slide-container" id="slide-50">
+            <div class="slide-header">
+                <i class="fa-solid fa-pen-to-square"></i> Slide 50. Bài tập 3 – Merge Sort
+            </div>
+            <div class="slide-content">
+                <p>Cho $A = [8, 3, 6, 1, 5, 9, 2, 7]$</p>
+                <p>Vẽ sơ đồ cây quá trình <strong>Chia</strong> và <strong>Trộn</strong> để thu được mảng đã sắp xếp: <code>[1, 2, 3, 5, 6, 7, 8, 9]</code>.</p>
+            </div>
+        </div>
+
+        <!-- Slide 51 -->
+        <div class="slide-container" id="slide-51">
+            <div class="slide-header">
+                <i class="fa-solid fa-pen-to-square"></i> Slide 51. Bài tập 4 – Tìm kiếm
+            </div>
+            <div class="slide-content">
+                <p>Cho $A = [2, 5, 8, 12, 15, 20, 25, 30]$</p>
+                <ol>
+                    <li>Tìm <code>15</code> bằng Linear Search.</li>
+                    <li>Tìm <code>15</code> bằng Binary Search.</li>
+                    <li>Tìm <code>18</code> bằng Binary Search.</li>
+                    <li>So sánh số lần so sánh của 2 phương pháp.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Slide 52 -->
+        <div class="slide-container" id="slide-52">
+            <div class="slide-header">
+                <i class="fa-solid fa-laptop-code"></i> Slide 52. Bài tập C++ Tổng hợp
+            </div>
+            <div class="slide-content">
+                <p>Cho mảng điểm số: <code>int a[] = {75, 62, 90, 55, 82, 70, 95};</code></p>
+                <div class="box-highlight">
+                    <strong>Nhiệm vụ:</strong>
+                    <ol>
+                        <li>Cài đặt Selection/Insertion/Bubble Sort để sắp xếp mảng.</li>
+                        <li>Tìm điểm 82 bằng Linear Search trước khi sắp xếp.</li>
+                        <li>Tìm điểm 82 bằng Binary Search sau khi sắp xếp.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="nav-buttons">
+            <button class="btn" id="prevBtn" onclick="changeSlide(-1)">
+                <i class="fa-solid fa-arrow-left"></i> Trang trước
+            </button>
+            <button class="btn" id="nextBtn" onclick="changeSlide(1)">
+                Trang sau <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+        <div style="color: var(--text-muted); font-size: 0.85rem;">
+            Dùng phím mũi tên &larr; &rarr; để chuyển slide
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script>
+        hljs.highlightAll();
+
+        const slides = document.querySelectorAll('.slide-container');
+        let currentSlide = 0;
+
+        // Init dropdown
+        const dropdown = document.getElementById('slideDropdown');
+        slides.forEach((slide, index) => {
+            const option = document.createElement('option');
+            option.value = index;
+            const headerText = slide.querySelector('.slide-header').innerText;
+            option.text = headerText;
+            dropdown.appendChild(option);
+        });
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.toggle('active', index === currentSlide);
+            });
+
+            // Update header & counter
+            document.getElementById('slideCounter').innerText = `Slide ${currentSlide + 16} / ${slides.length + 15}`;
+            document.getElementById('progressBar').style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
+            dropdown.value = currentSlide;
+
+            // Buttons state
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === slides.length - 1;
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 0) currentSlide = 0;
+            if (currentSlide >= slides.length) currentSlide = slides.length - 1;
+            updateSlide();
+        }
+
+        function jumpToSlide(index) {
+            currentSlide = parseInt(index);
+            updateSlide();
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space') {
+                if (currentSlide < slides.length - 1) changeSlide(1);
+            } else if (e.key === 'ArrowLeft') {
+                if (currentSlide > 0) changeSlide(-1);
+            }
+        });
+
+        updateSlide();
+    </script>
+</body>
+</html>

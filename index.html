@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Cấu Trúc Dữ Liệu Và Giải Thuật</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --bg-main: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+        }
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            color: #ffffff;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            margin: 0 0 10px 0;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin: 0;
+        }
+        .menu-container {
+            max-width: 900px;
+            margin: -30px auto 50px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .menu-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+            border-color: var(--primary-light);
+        }
+        .icon-wrapper {
+            font-size: 2rem;
+            background: #eff6ff;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .menu-card h2 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        .menu-card p {
+            color: var(--text-muted);
+            margin: 0 0 20px 0;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+        .go-btn {
+            background: #f1f5f9;
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        .menu-card:hover .go-btn {
+            background: var(--primary-light);
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>Cấu Trúc Dữ Liệu & Giải Thuật</h1>
+        <p>@CandyWhite</p>
+    </div>
+    <div class="menu-container">
+        <a href="chuong1.html" class="menu-card">
+            <div class="icon-wrapper">📘</div>
+            <h2>Chương 1: Tổng quan</h2>
+            <p>Khái niệm dữ liệu, cấu trúc dữ liệu, giải thuật, và cách đánh giá độ phức tạp thời gian & không gian.</p>
+            <div class="go-btn">Vào học &rarr;</div>
+        </a>
+        <a href="thuattoan.html" class="menu-card">
+            <div class="icon-wrapper">⚙️</div>
+            <h2>Thuật toán</h2>
+            <p>Nền tảng về thuật toán, kỹ thuật đệ quy, thiết kế thuật toán và tối ưu hóa quy trình xử lý.</p>
+            <div class="go-btn">Vào học &rarr;</div>
+        </a>
+        <a href="chuong2.html" class="menu-card">
+            <div class="icon-wrapper">🧱</div>
+            <h2>Chương 2: CTDL Cơ bản</h2>
+            <p>Mảng, Danh sách liên kết, Ngăn xếp (Stack) và Hàng đợi (Queue).</p>
+            <div class="go-btn">Vào học &rarr;</div>
+        </a>
+        <a href="chuong3.html" class="menu-card">
+            <div class="icon-wrapper">🔍</div>
+            <h2>Chương 3: Sắp xếp & Tìm kiếm</h2>
+            <p>Các thuật toán tìm kiếm (Linear, Binary) và thuật toán sắp xếp (Bubble, Quick, Merge).</p>
+            <div class="go-btn">Vào học &rarr;</div>
+        </a>
+    </div>
+</body>
+</html>
