@@ -390,7 +390,7 @@ cout &lt;&lt; q-&gt;ma;                          <span class="code-comment">// t
 DanhSach L;
 L.n = 0;
 L.a[0].namSinh = 1990;</pre>
-        <p>👉 Các phần tiếp theo trình bày danh sách với phần tử đơn giản (<code>string</code>) cho dễ theo dõi; trong bài tập, phần tử thường là một <strong>struct</strong> như trên.</p>
+        <p>👉 Phần tiếp theo cài đặt danh sách với mỗi phần tử là một <strong>struct</strong> <code>PhamNhan</code>, dùng các hàm <code>nhap()</code>, <code>xuat()</code> ở slide 4.</p>
       </div>
     </div>
 
@@ -416,10 +416,17 @@ L.a[0].namSinh = 1990;</pre>
     <div class="slide">
       <h2 class="slide-h2">7. Biểu diễn danh sách bằng mảng</h2>
       <div class="slide-body">
-        <pre class="code-block"><span class="code-type">string</span> ds[100];
-<span class="code-type">int</span> n;</pre>
+        <pre class="code-block"><span class="code-keyword">struct</span> PhamNhan {
+    <span class="code-type">char</span> ma[10];
+    <span class="code-type">char</span> hoTen[100];
+    <span class="code-type">int</span> namSinh;
+    <span class="code-type">float</span> mucAn;
+};
+
+PhamNhan ds[100];   <span class="code-comment">// mảng các phạm nhân</span>
+<span class="code-type">int</span> n;              <span class="code-comment">// số phạm nhân hiện có</span></pre>
         <ul>
-          <li><code>ds</code>: mảng lưu trữ mã danh sách phạm nhân.</li>
+          <li><code>ds</code>: mảng lưu danh sách phạm nhân, mỗi phần tử là một <code>PhamNhan</code>.</li>
           <li><code>100</code>: số lượng phần tử tối đa của mảng.</li>
           <li><code>n</code>: số phạm nhân hiện có trong danh sách.</li>
         </ul>
@@ -428,7 +435,7 @@ L.a[0].namSinh = 1990;</pre>
           <div class="array-box"><div class="val">PN002</div><div class="idx">ds[1]</div></div>
           <div class="array-box"><div class="val">PN003</div><div class="idx">ds[2]</div></div>
         </div>
-        <p>👉 Số phần tử hiện tại: <code>n = 3</code> (sử dụng từ <code>ds[0]</code> đến <code>ds[n-1]</code>).</p>
+        <p>👉 Mỗi ô là một phạm nhân (hình chỉ ghi trường <code>ma</code>); <code>n = 3</code>, dùng từ <code>ds[0]</code> đến <code>ds[n-1]</code>. Truy cập trường: <code>ds[1].hoTen</code>.</p>
       </div>
     </div>
 
@@ -451,19 +458,19 @@ L.a[0].namSinh = 1990;</pre>
     <div class="slide">
       <h2 class="slide-h2">9. Thêm phạm nhân vào cuối danh sách</h2>
       <div class="slide-body">
-        <p>Giả sử danh sách hiện tại có 3 phần tử: <code>PN001, PN002, PN003</code> (n = 3).</p>
-        <p>Thêm <code>PN004</code> vào cuối:</p>
+        <p>Giả sử danh sách hiện có 3 phạm nhân: <code>PN001, PN002, PN003</code> (n = 3).</p>
+        <p>Thêm phạm nhân <code>PN004</code> vào cuối:</p>
         <div class="visual-container">
           <div class="array-box"><div class="val">PN001</div><div class="idx">[0]</div></div>
           <div class="array-box"><div class="val">PN002</div><div class="idx">[1]</div></div>
           <div class="array-box"><div class="val">PN003</div><div class="idx">[2]</div></div>
           <div class="array-box" style="border-style:dashed;"><div class="val" style="color:#38bdf8;">PN004</div><div class="idx">[3] (n)</div></div>
         </div>
-        <p><strong>Thuật toán:</strong></p>
+        <p><strong>Các bước:</strong></p>
         <ol>
-          <li>Kiểm tra xem danh sách đã đầy chưa (<code>n &lt; 100</code>).</li>
-          <li>Gán giá trị mới vào vị trí index <code>n</code>.</li>
-          <li>Tăng <code>n</code> lên 1 đơn vị.</li>
+          <li>Kiểm tra danh sách chưa đầy (<code>n &lt; 100</code>).</li>
+          <li>Gán cả cấu trúc vào ô trống đầu tiên: <code>ds[n] = x;</code></li>
+          <li>Tăng <code>n</code> lên 1.</li>
         </ol>
       </div>
     </div>
@@ -472,14 +479,22 @@ L.a[0].namSinh = 1990;</pre>
     <div class="slide">
       <h2 class="slide-h2">10. Code: Thêm phần tử vào cuối</h2>
       <div class="slide-body">
-        <pre class="code-block"><span class="code-type">void</span> them(<span class="code-type">string</span> ma) {
-    ds[n] = ma;
+        <pre class="code-block"><span class="code-type">void</span> themCuoi(PhamNhan x) {
+    <span class="code-keyword">if</span> (n &gt;= 100) {
+        cout &lt;&lt; <span class="code-string">"Danh sach day!"</span> &lt;&lt; endl;
+        <span class="code-keyword">return</span>;
+    }
+    ds[n] = x;      <span class="code-comment">// sao chép toàn bộ các trường</span>
     n++;
 }</pre>
         <p><strong>Cách sử dụng:</strong></p>
-        <pre class="code-block">them(<span class="code-string">"PN001"</span>);
-them(<span class="code-string">"PN002"</span>);
-them(<span class="code-string">"PN003"</span>);</pre>
+        <pre class="code-block">PhamNhan x = {<span class="code-string">"PN004"</span>, <span class="code-string">"Le Van D"</span>, 1992, 4.0};
+themCuoi(x);
+
+<span class="code-comment">// Hoặc nhập từ bàn phím bằng hàm nhap() ở slide 4</span>
+PhamNhan y;
+nhap(y);
+themCuoi(y);</pre>
       </div>
     </div>
 
@@ -487,12 +502,13 @@ them(<span class="code-string">"PN003"</span>);</pre>
     <div class="slide">
       <h2 class="slide-h2">11. Thêm phần tử vào vị trí bất kỳ</h2>
       <div class="slide-body">
-        <p>Muốn thêm <code>PN003</code> vào vị trí giữa index 2:</p>
-        <p>👉 Phải dịch chuyển các phần tử từ vị trí cần chèn sang bên phải 1 ô để chừa chỗ trống.</p>
+        <p>Muốn chèn phạm nhân <code>x</code> vào vị trí <code>vt</code> (ví dụ <code>vt = 2</code>):</p>
+        <p>👉 Phải dịch các phần tử từ vị trí cần chèn sang phải 1 ô để chừa chỗ trống.</p>
         <p><strong>Các bước thực hiện:</strong></p>
         <ol>
-          <li>Dịch các phần tử từ chỉ số <code>n-1</code> về <code>vt</code> sang phải.</li>
-          <li>Đưa phần tử mới vào vị trí <code>vt</code>.</li>
+          <li>Kiểm tra <code>0 &lt;= vt &lt;= n</code> và danh sách chưa đầy.</li>
+          <li>Dịch các phần tử từ chỉ số <code>n-1</code> về <code>vt</code> sang phải (<code>ds[i] = ds[i-1]</code>, gán nguyên cấu trúc).</li>
+          <li>Đưa phạm nhân mới vào vị trí <code>vt</code>.</li>
           <li>Tăng <code>n</code> lên 1.</li>
         </ol>
       </div>
@@ -502,14 +518,19 @@ them(<span class="code-string">"PN003"</span>);</pre>
     <div class="slide">
       <h2 class="slide-h2">12. Code: Thêm vào vị trí bất kỳ</h2>
       <div class="slide-body">
-        <pre class="code-block"><span class="code-type">void</span> themTaiViTri(<span class="code-type">string</span> ma, <span class="code-type">int</span> vt) {
-    <span class="code-keyword">for</span> (<span class="code-type">int</span> i = n; i > vt; i--) {
-        ds[i] = ds[i - 1]; <span class="code-comment">// Dịch sang phải</span>
+        <pre class="code-block"><span class="code-type">void</span> themTaiViTri(PhamNhan x, <span class="code-type">int</span> vt) {
+    <span class="code-keyword">if</span> (n &gt;= 100 || vt &lt; 0 || vt &gt; n) {
+        cout &lt;&lt; <span class="code-string">"Khong the them!"</span> &lt;&lt; endl;
+        <span class="code-keyword">return</span>;
     }
-    ds[vt] = ma;
+    <span class="code-keyword">for</span> (<span class="code-type">int</span> i = n; i &gt; vt; i--) {
+        ds[i] = ds[i - 1];   <span class="code-comment">// Dịch sang phải</span>
+    }
+    ds[vt] = x;
     n++;
 }</pre>
-        <pre class="code-block">themTaiViTri(<span class="code-string">"PN003"</span>, 2);</pre>
+        <pre class="code-block">PhamNhan x = {<span class="code-string">"PN003"</span>, <span class="code-string">"Pham Van C"</span>, 1988, 2.5};
+themTaiViTri(x, 2);</pre>
       </div>
     </div>
 
@@ -517,8 +538,9 @@ them(<span class="code-string">"PN003"</span>);</pre>
     <div class="slide">
       <h2 class="slide-h2">13. Xóa một phần tử khỏi danh sách</h2>
       <div class="slide-body">
-        <p>Khi xóa phần tử tại vị trí <code>vt</code>:</p>
-        <p>👉 Dịch toàn bộ các phần tử đứng phía sau vị trí đó sang bên trái 1 ô để lấp khoảng trống, sau đó giảm <code>n</code> đi 1.</p>
+        <p>Khi xóa phạm nhân tại vị trí <code>vt</code>:</p>
+        <p>👉 Dịch toàn bộ các phần tử đứng sau vị trí đó sang trái 1 ô để lấp khoảng trống (<code>ds[i] = ds[i+1]</code>), sau đó giảm <code>n</code> đi 1.</p>
+        <p>👉 Muốn xóa theo <strong>mã phạm nhân</strong>: dùng hàm tìm kiếm (slide 15) để lấy vị trí, rồi xóa theo vị trí.</p>
       </div>
     </div>
 
@@ -527,12 +549,21 @@ them(<span class="code-string">"PN003"</span>);</pre>
       <h2 class="slide-h2">14. Code: Xóa phần tử</h2>
       <div class="slide-body">
         <pre class="code-block"><span class="code-type">void</span> xoa(<span class="code-type">int</span> vt) {
+    <span class="code-keyword">if</span> (vt &lt; 0 || vt &gt;= n) <span class="code-keyword">return</span>;
     <span class="code-keyword">for</span> (<span class="code-type">int</span> i = vt; i &lt; n - 1; i++) {
-        ds[i] = ds[i + 1]; <span class="code-comment">// Dịch sang trái</span>
+        ds[i] = ds[i + 1];   <span class="code-comment">// Dịch sang trái</span>
     }
     n--;
+}
+
+<span class="code-comment">// Xóa theo mã phạm nhân (timKiem ở slide 15, khai báo trước hàm này)</span>
+<span class="code-type">void</span> xoaTheoMa(<span class="code-type">const char</span> ma[]) {
+    <span class="code-type">int</span> vt = timKiem(ma);
+    <span class="code-keyword">if</span> (vt == -1) cout &lt;&lt; <span class="code-string">"Khong tim thay!"</span> &lt;&lt; endl;
+    <span class="code-keyword">else</span> xoa(vt);
 }</pre>
-        <pre class="code-block">xoa(1); <span class="code-comment">// Xóa phần tử tại vị trí index 1</span></pre>
+        <pre class="code-block">xoa(1);              <span class="code-comment">// Xóa phạm nhân ở vị trí 1</span>
+xoaTheoMa(<span class="code-string">"PN002"</span>);  <span class="code-comment">// Xóa phạm nhân có mã PN002</span></pre>
       </div>
     </div>
 
@@ -540,12 +571,23 @@ them(<span class="code-string">"PN003"</span>);</pre>
     <div class="slide">
       <h2 class="slide-h2">15. Tìm kiếm và Duyệt danh sách</h2>
       <div class="slide-body">
-        <p><strong>Thuật toán Tìm kiếm tuần tự:</strong> Duyệt từ đầu đến cuối mảng, so sánh từng phần tử với mã cần tìm. Nếu trùng thì trả về chỉ số (index), duyệt hết không thấy trả về -1.</p>
-        <pre class="code-block"><span class="code-type">int</span> timKiem(<span class="code-type">string</span> ma) {
+        <p><strong>Tìm kiếm tuần tự theo mã</strong> – so sánh chuỗi <code>char[]</code> bằng <code>strcmp()</code> (bằng nhau khi trả về 0):</p>
+        <pre class="code-block"><span class="code-type">int</span> timKiem(<span class="code-type">const char</span> ma[]) {
     <span class="code-keyword">for</span> (<span class="code-type">int</span> i = 0; i &lt; n; i++) {
-        <span class="code-keyword">if</span> (ds[i] == ma) <span class="code-keyword">return</span> i;
+        <span class="code-keyword">if</span> (strcmp(ds[i].ma, ma) == 0) <span class="code-keyword">return</span> i;
     }
     <span class="code-keyword">return</span> -1;
+}</pre>
+        <p><strong>Duyệt danh sách</strong> – in toàn bộ hoặc thống kê theo điều kiện:</p>
+        <pre class="code-block"><span class="code-type">void</span> inDanhSach() {
+    <span class="code-keyword">for</span> (<span class="code-type">int</span> i = 0; i &lt; n; i++) xuat(ds[i]);
+}
+
+<span class="code-type">int</span> demAnTren(<span class="code-type">float</span> k) {   <span class="code-comment">// đếm phạm nhân có mức án &gt; k</span>
+    <span class="code-type">int</span> dem = 0;
+    <span class="code-keyword">for</span> (<span class="code-type">int</span> i = 0; i &lt; n; i++)
+        <span class="code-keyword">if</span> (ds[i].mucAn &gt; k) dem++;
+    <span class="code-keyword">return</span> dem;
 }</pre>
       </div>
     </div>
