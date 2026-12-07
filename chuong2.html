@@ -279,7 +279,124 @@
 
     <!-- Slide 1 -->
     <div class="slide active">
-      <h2 class="slide-h2">1. Danh sách – List (Khái niệm)</h2>
+      <h2 class="slide-h2">1. Kiểu cấu trúc – struct (Khái niệm)</h2>
+      <div class="slide-body">
+        <p>Trong thực tế, một đối tượng thường có <strong>nhiều thuộc tính</strong> với <strong>kiểu dữ liệu khác nhau</strong>.</p>
+        <p><strong>Ví dụ:</strong> Một phạm nhân có: mã phạm nhân (chuỗi), họ tên (chuỗi), năm sinh (số nguyên), mức án (số thực).</p>
+        <p>❌ Nếu dùng các mảng rời rạc: <code>ma[100]</code>, <code>hoTen[100]</code>, <code>namSinh[100]</code>, <code>mucAn[100]</code> → khó quản lý, dễ lệch chỉ số khi thêm/xóa.</p>
+        <p>✅ <strong>Cấu trúc (struct)</strong> là kiểu dữ liệu do người lập trình tự định nghĩa, cho phép <strong>gom nhiều thành phần (trường) có kiểu khác nhau</strong> thành một đơn vị duy nhất.</p>
+        <div class="visual-container">
+          <div class="array-box"><div class="val">PN001</div><div class="idx">ma</div></div>
+          <div class="array-box"><div class="val">Nguyễn Văn A</div><div class="idx">hoTen</div></div>
+          <div class="array-box"><div class="val">1990</div><div class="idx">namSinh</div></div>
+          <div class="array-box"><div class="val">5.5</div><div class="idx">mucAn</div></div>
+        </div>
+        <p>👉 Cả 4 trường trên thuộc về <strong>một biến</strong> kiểu <code>PhamNhan</code>.</p>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide">
+      <h2 class="slide-h2">2. Cú pháp khai báo struct</h2>
+      <div class="slide-body">
+        <p><strong>Cú pháp chung:</strong></p>
+        <pre class="code-block"><span class="code-keyword">struct</span> TenCauTruc {
+    kieu_du_lieu_1 truong_1;
+    kieu_du_lieu_2 truong_2;
+    ...
+};   <span class="code-comment">// Bắt buộc có dấu chấm phẩy</span></pre>
+        <p><strong>Ví dụ:</strong> khai báo kiểu phạm nhân</p>
+        <pre class="code-block"><span class="code-keyword">struct</span> PhamNhan {
+    <span class="code-type">char</span> ma[10];        <span class="code-comment">// Mã phạm nhân</span>
+    <span class="code-type">char</span> hoTen[100];    <span class="code-comment">// Họ tên</span>
+    <span class="code-type">int</span> namSinh;        <span class="code-comment">// Năm sinh</span>
+    <span class="code-type">float</span> mucAn;        <span class="code-comment">// Mức án (năm)</span>
+};</pre>
+        <ul>
+          <li><code>PhamNhan</code> là <strong>tên kiểu mới</strong>, dùng như <code>int</code>, <code>float</code>…</li>
+          <li>Khai báo struct chỉ tạo ra <strong>khuôn mẫu</strong>, chưa cấp phát bộ nhớ cho đến khi khai báo biến.</li>
+          <li>Thường đặt khai báo struct ở <strong>đầu chương trình</strong>, trước các hàm sử dụng nó.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide">
+      <h2 class="slide-h2">3. Khai báo biến và truy cập trường</h2>
+      <div class="slide-body">
+        <pre class="code-block">PhamNhan p1;                          <span class="code-comment">// Khai báo biến</span>
+PhamNhan p2 = {<span class="code-string">"PN002"</span>, <span class="code-string">"Trần Văn B"</span>, 1985, 3.0};  <span class="code-comment">// Khởi tạo</span>
+
+<span class="code-comment">// Truy cập trường bằng toán tử chấm (.)</span>
+strcpy(p1.ma, <span class="code-string">"PN001"</span>);              <span class="code-comment">// Gán chuỗi char[] dùng strcpy</span>
+strcpy(p1.hoTen, <span class="code-string">"Nguyễn Văn A"</span>);
+p1.namSinh = 1990;
+p1.mucAn = 5.5;
+
+cout &lt;&lt; p1.hoTen &lt;&lt; <span class="code-string">" - "</span> &lt;&lt; p1.mucAn &lt;&lt; endl;
+
+<span class="code-comment">// Truy cập qua con trỏ dùng toán tử mũi tên (-&gt;)</span>
+PhamNhan *q = &amp;p1;
+cout &lt;&lt; q-&gt;ma;                          <span class="code-comment">// tương đương (*q).ma</span></pre>
+        <ul>
+          <li><code>bien.truong</code>: truy cập trường của biến cấu trúc.</li>
+          <li><code>contro-&gt;truong</code>: truy cập trường thông qua con trỏ.</li>
+          <li>Trường kiểu <code>char[]</code> không gán trực tiếp bằng <code>=</code>, phải dùng <code>strcpy()</code> (thư viện <code>&lt;cstring&gt;</code>); nhập chuỗi có dấu cách dùng <code>cin.getline()</code>.</li>
+          <li>Có thể gán cả cấu trúc: <code>p1 = p2;</code> (sao chép toàn bộ các trường).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide">
+      <h2 class="slide-h2">4. Truyền struct vào hàm – Hàm nhập, xuất</h2>
+      <div class="slide-body">
+        <pre class="code-block"><span class="code-type">void</span> nhap(PhamNhan &amp;p) {      <span class="code-comment">// Tham chiếu &amp;: thay đổi được p</span>
+    cout &lt;&lt; <span class="code-string">"Ma: "</span>;       cin &gt;&gt; p.ma;
+    cin.ignore();
+    cout &lt;&lt; <span class="code-string">"Ho ten: "</span>;   cin.getline(p.hoTen, 100);
+    cout &lt;&lt; <span class="code-string">"Nam sinh: "</span>; cin &gt;&gt; p.namSinh;
+    cout &lt;&lt; <span class="code-string">"Muc an: "</span>;   cin &gt;&gt; p.mucAn;
+}
+
+<span class="code-type">void</span> xuat(PhamNhan p) {       <span class="code-comment">// Truyền giá trị: chỉ đọc</span>
+    cout &lt;&lt; p.ma &lt;&lt; <span class="code-string">"\t"</span> &lt;&lt; p.hoTen &lt;&lt; <span class="code-string">"\t"</span>
+         &lt;&lt; p.namSinh &lt;&lt; <span class="code-string">"\t"</span> &lt;&lt; p.mucAn &lt;&lt; endl;
+}</pre>
+        <ul>
+          <li><strong>Truyền tham chiếu</strong> (<code>PhamNhan &amp;p</code>): hàm sửa được dữ liệu gốc → dùng cho nhập, cập nhật.</li>
+          <li><strong>Truyền giá trị</strong> (<code>PhamNhan p</code>): hàm làm việc trên bản sao → dùng cho xuất, tính toán.</li>
+          <li>Hàm có thể trả về kiểu struct: <code>PhamNhan timKiem(...)</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide">
+      <h2 class="slide-h2">5. Mảng cấu trúc và struct lồng nhau</h2>
+      <div class="slide-body">
+        <p><strong>Mảng cấu trúc:</strong> lưu danh sách nhiều phạm nhân, mỗi phần tử là một <code>PhamNhan</code>.</p>
+        <pre class="code-block">PhamNhan ds[100];
+<span class="code-type">int</span> n;
+<span class="code-keyword">for</span> (<span class="code-type">int</span> i = 0; i &lt; n; i++)
+    cout &lt;&lt; ds[i].hoTen &lt;&lt; endl;       <span class="code-comment">// phần tử i, trường hoTen</span></pre>
+        <p><strong>Struct chứa mảng (gom dữ liệu + số lượng):</strong> cách khai báo thường dùng cho danh sách, ngăn xếp, hàng đợi.</p>
+        <pre class="code-block"><span class="code-keyword">#define</span> MAX 100
+<span class="code-keyword">struct</span> DanhSach {
+    PhamNhan a[MAX];   <span class="code-comment">// mảng các phần tử</span>
+    <span class="code-type">int</span> n;             <span class="code-comment">// số phần tử hiện có</span>
+};
+
+DanhSach L;
+L.n = 0;
+L.a[0].namSinh = 1990;</pre>
+        <p>👉 Các phần tiếp theo trình bày danh sách với phần tử đơn giản (<code>string</code>) cho dễ theo dõi; trong bài tập, phần tử thường là một <strong>struct</strong> như trên.</p>
+      </div>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class="slide">
+      <h2 class="slide-h2">6. Danh sách – List (Khái niệm)</h2>
       <div class="slide-body">
         <p>Danh sách là một tập hợp các phần tử được tổ chức theo một thứ tự nhất định.</p>
         <p><strong>Ví dụ trong quản lý phạm nhân:</strong></p>
@@ -295,9 +412,9 @@
       </div>
     </div>
 
-    <!-- Slide 2 -->
+    <!-- Slide 7 -->
     <div class="slide">
-      <h2 class="slide-h2">2. Biểu diễn danh sách bằng mảng</h2>
+      <h2 class="slide-h2">7. Biểu diễn danh sách bằng mảng</h2>
       <div class="slide-body">
         <pre class="code-block"><span class="code-type">string</span> ds[100];
 <span class="code-type">int</span> n;</pre>
@@ -315,9 +432,9 @@
       </div>
     </div>
 
-    <!-- Slide 3 -->
+    <!-- Slide 8 -->
     <div class="slide">
-      <h2 class="slide-h2">3. Các phép toán cơ bản trên danh sách</h2>
+      <h2 class="slide-h2">8. Các phép toán cơ bản trên danh sách</h2>
       <div class="slide-body">
         <p>Các thao tác cốt lõi trên mảng/danh sách bao gồm:</p>
         <ul>
@@ -330,9 +447,9 @@
       </div>
     </div>
 
-    <!-- Slide 4 -->
+    <!-- Slide 9 -->
     <div class="slide">
-      <h2 class="slide-h2">4. Thêm phạm nhân vào cuối danh sách</h2>
+      <h2 class="slide-h2">9. Thêm phạm nhân vào cuối danh sách</h2>
       <div class="slide-body">
         <p>Giả sử danh sách hiện tại có 3 phần tử: <code>PN001, PN002, PN003</code> (n = 3).</p>
         <p>Thêm <code>PN004</code> vào cuối:</p>
@@ -351,9 +468,9 @@
       </div>
     </div>
 
-    <!-- Slide 5 -->
+    <!-- Slide 10 -->
     <div class="slide">
-      <h2 class="slide-h2">5. Code: Thêm phần tử vào cuối</h2>
+      <h2 class="slide-h2">10. Code: Thêm phần tử vào cuối</h2>
       <div class="slide-body">
         <pre class="code-block"><span class="code-type">void</span> them(<span class="code-type">string</span> ma) {
     ds[n] = ma;
@@ -366,9 +483,9 @@ them(<span class="code-string">"PN003"</span>);</pre>
       </div>
     </div>
 
-    <!-- Slide 6 -->
+    <!-- Slide 11 -->
     <div class="slide">
-      <h2 class="slide-h2">6. Thêm phần tử vào vị trí bất kỳ</h2>
+      <h2 class="slide-h2">11. Thêm phần tử vào vị trí bất kỳ</h2>
       <div class="slide-body">
         <p>Muốn thêm <code>PN003</code> vào vị trí giữa index 2:</p>
         <p>👉 Phải dịch chuyển các phần tử từ vị trí cần chèn sang bên phải 1 ô để chừa chỗ trống.</p>
@@ -381,9 +498,9 @@ them(<span class="code-string">"PN003"</span>);</pre>
       </div>
     </div>
 
-    <!-- Slide 7 -->
+    <!-- Slide 12 -->
     <div class="slide">
-      <h2 class="slide-h2">7. Code: Thêm vào vị trí bất kỳ</h2>
+      <h2 class="slide-h2">12. Code: Thêm vào vị trí bất kỳ</h2>
       <div class="slide-body">
         <pre class="code-block"><span class="code-type">void</span> themTaiViTri(<span class="code-type">string</span> ma, <span class="code-type">int</span> vt) {
     <span class="code-keyword">for</span> (<span class="code-type">int</span> i = n; i > vt; i--) {
@@ -396,18 +513,18 @@ them(<span class="code-string">"PN003"</span>);</pre>
       </div>
     </div>
 
-    <!-- Slide 8 -->
+    <!-- Slide 13 -->
     <div class="slide">
-      <h2 class="slide-h2">8. Xóa một phần tử khỏi danh sách</h2>
+      <h2 class="slide-h2">13. Xóa một phần tử khỏi danh sách</h2>
       <div class="slide-body">
         <p>Khi xóa phần tử tại vị trí <code>vt</code>:</p>
         <p>👉 Dịch toàn bộ các phần tử đứng phía sau vị trí đó sang bên trái 1 ô để lấp khoảng trống, sau đó giảm <code>n</code> đi 1.</p>
       </div>
     </div>
 
-    <!-- Slide 9 -->
+    <!-- Slide 14 -->
     <div class="slide">
-      <h2 class="slide-h2">9. Code: Xóa phần tử</h2>
+      <h2 class="slide-h2">14. Code: Xóa phần tử</h2>
       <div class="slide-body">
         <pre class="code-block"><span class="code-type">void</span> xoa(<span class="code-type">int</span> vt) {
     <span class="code-keyword">for</span> (<span class="code-type">int</span> i = vt; i &lt; n - 1; i++) {
@@ -419,9 +536,9 @@ them(<span class="code-string">"PN003"</span>);</pre>
       </div>
     </div>
 
-    <!-- Slide 10 -->
+    <!-- Slide 15 -->
     <div class="slide">
-      <h2 class="slide-h2">10. Tìm kiếm và Duyệt danh sách</h2>
+      <h2 class="slide-h2">15. Tìm kiếm và Duyệt danh sách</h2>
       <div class="slide-body">
         <p><strong>Thuật toán Tìm kiếm tuần tự:</strong> Duyệt từ đầu đến cuối mảng, so sánh từng phần tử với mã cần tìm. Nếu trùng thì trả về chỉ số (index), duyệt hết không thấy trả về -1.</p>
         <pre class="code-block"><span class="code-type">int</span> timKiem(<span class="code-type">string</span> ma) {
@@ -434,16 +551,16 @@ them(<span class="code-string">"PN003"</span>);</pre>
     </div>
 
     <div class="slide">
-      <h2 class="slide-h2">11. Mô phỏng: Thêm và xóa phần tử trong danh sách</h2>
+      <h2 class="slide-h2">16. Mô phỏng: Thêm và xóa phần tử trong danh sách</h2>
       <div class="slide-body">
         <p>Nhập giá trị <b>x</b>, vị trí <b>vt</b> rồi bấm <b>Thêm</b> hoặc <b>Xóa</b> để quan sát quá trình dịch chuyển phần tử.</p>
         <div class="viz" data-algo="list" data-array="15 22 37 41 58" data-cap="8"></div>
       </div>
     </div>
 
-    <!-- Slide 11 -->
+    <!-- Slide 16 -->
     <div class="slide">
-      <h2 class="slide-h2">12. Khái niệm Ngăn xếp – Stack</h2>
+      <h2 class="slide-h2">17. Khái niệm Ngăn xếp – Stack</h2>
       <div class="slide-body">
         <p>Stack hoạt động theo nguyên tắc: <strong>LIFO (Last In, First Out)</strong> – Vào sau, Ra trước.</p>
         <div class="visual-container">
@@ -457,9 +574,9 @@ them(<span class="code-string">"PN003"</span>);</pre>
       </div>
     </div>
 
-    <!-- Slide 12 -->
+    <!-- Slide 17 -->
     <div class="slide">
-      <h2 class="slide-h2">13. Biểu diễn Stack bằng Mảng</h2>
+      <h2 class="slide-h2">18. Biểu diễn Stack bằng Mảng</h2>
       <div class="slide-body">
         <pre class="code-block"><span class="code-type">string</span> stack[100];
 <span class="code-type">int</span> top = -1; <span class="code-comment">// -1 có nghĩa là Stack đang rỗng</span></pre>
@@ -470,9 +587,9 @@ them(<span class="code-string">"PN003"</span>);</pre>
       </div>
     </div>
 
-    <!-- Slide 13 -->
+    <!-- Slide 18 -->
     <div class="slide">
-      <h2 class="slide-h2">14. Thao tác Push (Thêm vào Stack)</h2>
+      <h2 class="slide-h2">19. Thao tác Push (Thêm vào Stack)</h2>
       <div class="slide-body">
         <p>Thêm phần tử vào đỉnh Stack:</p>
         <pre class="code-block"><span class="code-type">void</span> push(<span class="code-type">string</span> ma) {
@@ -485,9 +602,9 @@ push(<span class="code-string">"PN003"</span>);</pre>
       </div>
     </div>
 
-    <!-- Slide 14 -->
+    <!-- Slide 19 -->
     <div class="slide">
-      <h2 class="slide-h2">15. Thao tác Pop (Rút khỏi Stack)</h2>
+      <h2 class="slide-h2">20. Thao tác Pop (Rút khỏi Stack)</h2>
       <div class="slide-body">
         <p>Lấy phần tử trên đỉnh Stack ra và giảm <code>top</code>:</p>
         <pre class="code-block"><span class="code-type">string</span> pop() {
@@ -499,9 +616,9 @@ push(<span class="code-string">"PN003"</span>);</pre>
       </div>
     </div>
 
-    <!-- Slide 15 -->
+    <!-- Slide 20 -->
     <div class="slide">
-      <h2 class="slide-h2">16. Các phép toán Peek & isEmpty trên Stack</h2>
+      <h2 class="slide-h2">21. Các phép toán Peek & isEmpty trên Stack</h2>
       <div class="slide-body">
         <pre class="code-block"><span class="code-comment">// Xem phần tử đỉnh mà không xóa</span>
 <span class="code-type">string</span> peek() {
@@ -516,16 +633,16 @@ push(<span class="code-string">"PN003"</span>);</pre>
     </div>
 
     <div class="slide">
-      <h2 class="slide-h2">17. Mô phỏng: Push và Pop trên ngăn xếp</h2>
+      <h2 class="slide-h2">22. Mô phỏng: Push và Pop trên ngăn xếp</h2>
       <div class="slide-body">
         <p>Bấm <b>Push</b> nhiều lần rồi <b>Pop</b>: phần tử vào <b>sau cùng</b> luôn được lấy ra <b>đầu tiên</b> (LIFO).</p>
         <div class="viz" data-algo="stack" data-array="12 25" data-cap="6"></div>
       </div>
     </div>
 
-    <!-- Slide 16 -->
+    <!-- Slide 21 -->
     <div class="slide">
-      <h2 class="slide-h2">18. Khái niệm Hàng đợi – Queue</h2>
+      <h2 class="slide-h2">23. Khái niệm Hàng đợi – Queue</h2>
       <div class="slide-body">
         <p>Queue hoạt động theo nguyên tắc: <strong>FIFO (First In, First Out)</strong> – Vào trước, Ra trước.</p>
         <div class="visual-container">
@@ -540,9 +657,9 @@ push(<span class="code-string">"PN003"</span>);</pre>
       </div>
     </div>
 
-    <!-- Slide 17 -->
+    <!-- Slide 22 -->
     <div class="slide">
-      <h2 class="slide-h2">19. Biểu diễn Queue bằng mảng</h2>
+      <h2 class="slide-h2">24. Biểu diễn Queue bằng mảng</h2>
       <div class="slide-body">
         <pre class="code-block"><span class="code-type">string</span> queue[100];
 <span class="code-type">int</span> front = 0;
@@ -554,9 +671,9 @@ push(<span class="code-string">"PN003"</span>);</pre>
       </div>
     </div>
 
-    <!-- Slide 18 -->
+    <!-- Slide 23 -->
     <div class="slide">
-      <h2 class="slide-h2">20. Thao tác Enqueue (Thêm vào Queue)</h2>
+      <h2 class="slide-h2">25. Thao tác Enqueue (Thêm vào Queue)</h2>
       <div class="slide-body">
         <p>Thêm phần tử mới vào cuối hàng đợi (tăng <code>rear</code>):</p>
         <pre class="code-block"><span class="code-type">void</span> enqueue(<span class="code-type">string</span> ma) {
@@ -566,9 +683,9 @@ push(<span class="code-string">"PN003"</span>);</pre>
       </div>
     </div>
 
-    <!-- Slide 19 -->
+    <!-- Slide 24 -->
     <div class="slide">
-      <h2 class="slide-h2">21. Thao tác Dequeue (Lấy ra khỏi Queue)</h2>
+      <h2 class="slide-h2">26. Thao tác Dequeue (Lấy ra khỏi Queue)</h2>
       <div class="slide-body">
         <p>Lấy phần tử đầu hàng ra khỏi Queue (tăng <code>front</code>):</p>
         <pre class="code-block"><span class="code-type">string</span> dequeue() {
@@ -580,25 +697,25 @@ push(<span class="code-string">"PN003"</span>);</pre>
     </div>
 
     <div class="slide">
-      <h2 class="slide-h2">22. Mô phỏng: Enqueue và Dequeue trên hàng đợi</h2>
+      <h2 class="slide-h2">27. Mô phỏng: Enqueue và Dequeue trên hàng đợi</h2>
       <div class="slide-body">
         <p>Thử <b>Dequeue</b> vài lần rồi <b>Enqueue</b> đến khi rear = MAX - 1: đầu mảng còn trống nhưng hàng đợi báo đầy → <b>tràn giả</b>.</p>
         <div class="viz" data-algo="queue" data-array="14 27 33" data-cap="7"></div>
       </div>
     </div>
 
-    <!-- Slide 20 -->
+    <!-- Slide 25 -->
     <div class="slide">
-      <h2 class="slide-h2">23. Vấn đề bộ nhớ của Queue tuyến tính</h2>
+      <h2 class="slide-h2">28. Vấn đề bộ nhớ của Queue tuyến tính</h2>
       <div class="slide-body">
         <p>Sau nhiều lần thực hiện <code>dequeue()</code>, biến <code>front</code> sẽ dịch chuyển dần về phía cuối mảng.</p>
         <p>👉 Dẫn đến tình trạng các ô đầu mảng bị bỏ trống nhưng không thể tái sử dụng ( Queue tràn giả ). Giải pháp nâng cao là sử dụng <strong>Hàng đợi vòng (Circular Queue)</strong>.</p>
       </div>
     </div>
 
-    <!-- Slide 21 -->
+    <!-- Slide 26 -->
     <div class="slide">
-      <h2 class="slide-h2">24. Khái niệm Cây nhị phân (Binary Tree)</h2>
+      <h2 class="slide-h2">29. Khái niệm Cây nhị phân (Binary Tree)</h2>
       <div class="slide-body">
         <p>Cây nhị phân là cấu trúc dữ liệu dạng cây trong đó mỗi nút có <strong>tối đa 2 nút con</strong> (Con trái và Con phải).</p>
         <pre class="code-block" style="text-align: center;">
@@ -609,9 +726,9 @@ push(<span class="code-string">"PN003"</span>);</pre>
       </div>
     </div>
 
-    <!-- Slide 22 -->
+    <!-- Slide 27 -->
     <div class="slide">
-      <h2 class="slide-h2">25. Cây nhị phân tìm kiếm (BST)</h2>
+      <h2 class="slide-h2">30. Cây nhị phân tìm kiếm (BST)</h2>
       <div class="slide-body">
         <p>Cây nhị phân tìm kiếm (BST) là cây nhị phân thỏa mãn điều kiện:</p>
         <ul>
@@ -629,9 +746,9 @@ push(<span class="code-string">"PN003"</span>);</pre>
       </div>
     </div>
 
-    <!-- Slide 23 -->
+    <!-- Slide 28 -->
     <div class="slide">
-      <h2 class="slide-h2">26. Ứng dụng BST trong quản lý</h2>
+      <h2 class="slide-h2">31. Ứng dụng BST trong quản lý</h2>
       <div class="slide-body">
         <p>Tổ chức mã phạm nhân dạng số trên BST giúp tối ưu hóa thời gian tìm kiếm:</p>
         <p>Độ phức tạp trung bình khi tìm kiếm trên BST là <strong>O(log n)</strong>, nhanh hơn nhiều so với tìm kiếm tuần tự trên mảng <strong>O(n)</strong>.</p>
@@ -639,7 +756,7 @@ push(<span class="code-string">"PN003"</span>);</pre>
     </div>
 
     <div class="slide">
-      <h2 class="slide-h2">27. Bài tập chương 2</h2>
+      <h2 class="slide-h2">32. Bài tập chương 2</h2>
       <div class="slide-body">
         <p>Các bài tập lập trình dưới đây được ra theo <b>dạng đề thi</b>. Mỗi câu có phần gợi ý lời giải (bấm để mở) dùng để đối chiếu sau khi học viên tự làm.</p>
         <ul>
@@ -651,7 +768,7 @@ push(<span class="code-string">"PN003"</span>);</pre>
       </div>
     </div>
     <div class="slide">
-      <h2 class="slide-h2">28. Bài tập – Câu 1 (Mảng một chiều)</h2>
+      <h2 class="slide-h2">33. Bài tập – Câu 1 (Mảng một chiều)</h2>
       <div class="slide-body">
         <div class="exam">
           <p class="exam-q"><strong>Câu 1.</strong> (5 điểm) Sử dụng ngôn ngữ lập trình C++ viết chương trình khai báo sử dụng một mảng một chiều, kích thước mảng tối đa là 200 phần tử nguyên. Hãy thực hiện các yêu cầu sau:</p>
@@ -709,7 +826,7 @@ int main() {
       </div>
     </div>
     <div class="slide">
-      <h2 class="slide-h2">29. Bài tập – Câu 2 (Danh sách đặc: chèn, xóa)</h2>
+      <h2 class="slide-h2">34. Bài tập – Câu 2 (Danh sách đặc: chèn, xóa)</h2>
       <div class="slide-body">
         <div class="exam">
           <p class="exam-q"><strong>Câu 2.</strong> (5 điểm) Sử dụng ngôn ngữ lập trình C++ cài đặt danh sách đặc bằng mảng một chiều, kích thước tối đa là 100 phần tử nguyên. Hãy thực hiện các yêu cầu sau:</p>
@@ -775,7 +892,7 @@ int main() {
       </div>
     </div>
     <div class="slide">
-      <h2 class="slide-h2">30. Bài tập – Câu 3 (Ngăn xếp: quản lý hồ sơ vụ việc)</h2>
+      <h2 class="slide-h2">35. Bài tập – Câu 3 (Ngăn xếp: quản lý hồ sơ vụ việc)</h2>
       <div class="slide-body">
         <div class="exam">
           <p class="exam-q"><strong>Câu 3.</strong> (5 điểm) Sử dụng ngôn ngữ lập trình C++ cài đặt ngăn xếp bằng mảng để quản lý hồ sơ vụ việc được mô tả bằng các trường thông tin: Mã hồ sơ (int), Tên vụ việc (char[200]), Địa bàn (char[300]), Số tiền thiệt hại (float).</p>
@@ -857,7 +974,7 @@ int main() {
       </div>
     </div>
     <div class="slide">
-      <h2 class="slide-h2">31. Bài tập – Câu 4 (Hàng đợi: quản lý công dân làm thủ tục)</h2>
+      <h2 class="slide-h2">36. Bài tập – Câu 4 (Hàng đợi: quản lý công dân làm thủ tục)</h2>
       <div class="slide-body">
         <div class="exam">
           <p class="exam-q"><strong>Câu 4.</strong> (5 điểm) Sử dụng ngôn ngữ lập trình C++ cài đặt hàng đợi bằng mảng để quản lý công dân đến làm thủ tục cấp căn cước được mô tả bằng các trường thông tin: Số thứ tự (int), Họ tên (char[100]), Quê quán (char[200]), Năm sinh (int).</p>
