@@ -4,9 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Chương 2: Các Cấu Trúc Dữ Liệu Cơ Bản</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css" rel="stylesheet">
+  <link href="assets/viz.css" rel="stylesheet">
   <style>
     /* CSS RESET & CONTAINER */
-    .slide-deck-container * {
+    .slide-deck-container :where(*:not(.viz, .viz *)) {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -231,22 +233,44 @@
       color: #64748b;
       cursor: not-allowed;
     }
+
+        /* ===== Bài tập dạng đề thi ===== */
+        .exam { background: #fdfdfb; color: #111827; border-radius: 10px; padding: 18px 24px; margin-bottom: 14px;
+                font-family: 'Times New Roman', Times, serif; font-size: 1.12rem; line-height: 1.6;
+                border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,0.25); }
+        .exam p { margin-bottom: 8px; text-align: justify; }
+        .exam code { font-family: Consolas, monospace; font-size: 0.95em; background: #eef2ff; color: #1e3a8a; padding: 0 4px; border-radius: 4px; }
+        .exam ol.exam-parts { margin: 4px 0 10px 28px; }
+        .exam ol.exam-parts > li { margin-bottom: 4px; padding-left: 4px; }
+        .exam ul.dash { list-style: none; margin: 4px 0 0 18px; }
+        .exam ul.dash li { margin-bottom: 2px; }
+        .exam ul.dash li::before { content: "- "; }
+        details.sol { margin-top: 6px; }
+        details.sol summary { cursor: pointer; color: #38bdf8; font-weight: 600; padding: 6px 0; }
+        details.sol .code-block { margin-top: 6px; }
+        details.sol pre code.hljs { background: transparent; padding: 0; }
+
+    body { background: #0b1220; margin: 0; padding: 4px 8px; }
+    .home-link { color: #38bdf8; text-decoration: none; font-weight: 600; font-size: 0.9rem; margin-right: 8px; }
+    .slide-deck-container .exam, .slide-deck-container .exam * { font-family: 'Times New Roman', Times, serif; }
+    .slide-deck-container .exam code { font-family: Consolas, monospace; }
+    .slide-deck-container .exam ol.exam-parts { margin: 4px 0 10px 28px; }
+    .slide-deck-container .exam ul.dash { margin: 4px 0 0 18px; list-style: none; }
+    .slide-deck-container .exam p { margin-bottom: 8px; }
+    .slide-deck-container details.sol pre.code-block { color: #e2e8f0; font-family: Consolas, monospace; }
+    .slide-deck-container details.sol pre.code-block * { font-family: Consolas, monospace; }
+    .slide-deck-container .viz, .slide-deck-container .viz * { font-family: 'Segoe UI', system-ui, sans-serif; }
+    .slide-deck-container .viz-code, .slide-deck-container .viz-code *, .slide-deck-container .viz-item, .slide-deck-container .viz-ptr, .slide-deck-container .viz-ptr *, .slide-deck-container .viz-idx, .slide-deck-container .viz-ctrl input { font-family: Consolas, monospace; }
+    .slide-deck-container .viz-legend { margin: 0; }
+    .slide-deck-container .viz ul, .slide-deck-container .viz ol { margin: 0; }
   </style>
 </head>
 <body>
- <aside id="sidebar">
-        <div class="sidebar-header">
-            <a href="index.html" style="display:inline-block; margin-bottom:15px; color:#38bdf8; text-decoration:none; font-size:0.9rem; font-weight:bold;">&larr; Về Menu Chính</a>
-          </div>
-        <ul class="nav-list" id="navList">
-            <!-- Nav Items generated dynamically via JS -->
-        </ul>
-    </aside>
 <div class="slide-deck-container">
   <!-- Header -->
   <div class="slide-header">
-    <span class="slide-title-tag">Chương 2: Cấu Trúc Dữ Liệu Cơ Bản</span>
-    <span class="slide-counter" id="slideCounter">Slide 1 / 28</span>
+    <span><a href="index.html" class="home-link">&larr; Menu</a> <span class="slide-title-tag">Chương 2: Cấu Trúc Dữ Liệu Cơ Bản</span></span>
+    <span class="slide-counter" id="slideCounter">Slide 1</span>
   </div>
   <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
 
@@ -409,9 +433,17 @@ them(<span class="code-string">"PN003"</span>);</pre>
       </div>
     </div>
 
+    <div class="slide">
+      <h2 class="slide-h2">11. Mô phỏng: Thêm và xóa phần tử trong danh sách</h2>
+      <div class="slide-body">
+        <p>Nhập giá trị <b>x</b>, vị trí <b>vt</b> rồi bấm <b>Thêm</b> hoặc <b>Xóa</b> để quan sát quá trình dịch chuyển phần tử.</p>
+        <div class="viz" data-algo="list" data-array="15 22 37 41 58" data-cap="8"></div>
+      </div>
+    </div>
+
     <!-- Slide 11 -->
     <div class="slide">
-      <h2 class="slide-h2">11. Khái niệm Ngăn xếp – Stack</h2>
+      <h2 class="slide-h2">12. Khái niệm Ngăn xếp – Stack</h2>
       <div class="slide-body">
         <p>Stack hoạt động theo nguyên tắc: <strong>LIFO (Last In, First Out)</strong> – Vào sau, Ra trước.</p>
         <div class="visual-container">
@@ -427,7 +459,7 @@ them(<span class="code-string">"PN003"</span>);</pre>
 
     <!-- Slide 12 -->
     <div class="slide">
-      <h2 class="slide-h2">12. Biểu diễn Stack bằng Mảng</h2>
+      <h2 class="slide-h2">13. Biểu diễn Stack bằng Mảng</h2>
       <div class="slide-body">
         <pre class="code-block"><span class="code-type">string</span> stack[100];
 <span class="code-type">int</span> top = -1; <span class="code-comment">// -1 có nghĩa là Stack đang rỗng</span></pre>
@@ -440,7 +472,7 @@ them(<span class="code-string">"PN003"</span>);</pre>
 
     <!-- Slide 13 -->
     <div class="slide">
-      <h2 class="slide-h2">13. Thao tác Push (Thêm vào Stack)</h2>
+      <h2 class="slide-h2">14. Thao tác Push (Thêm vào Stack)</h2>
       <div class="slide-body">
         <p>Thêm phần tử vào đỉnh Stack:</p>
         <pre class="code-block"><span class="code-type">void</span> push(<span class="code-type">string</span> ma) {
@@ -455,7 +487,7 @@ push(<span class="code-string">"PN003"</span>);</pre>
 
     <!-- Slide 14 -->
     <div class="slide">
-      <h2 class="slide-h2">14. Thao tác Pop (Rút khỏi Stack)</h2>
+      <h2 class="slide-h2">15. Thao tác Pop (Rút khỏi Stack)</h2>
       <div class="slide-body">
         <p>Lấy phần tử trên đỉnh Stack ra và giảm <code>top</code>:</p>
         <pre class="code-block"><span class="code-type">string</span> pop() {
@@ -469,7 +501,7 @@ push(<span class="code-string">"PN003"</span>);</pre>
 
     <!-- Slide 15 -->
     <div class="slide">
-      <h2 class="slide-h2">15. Các phép toán Peek & isEmpty trên Stack</h2>
+      <h2 class="slide-h2">16. Các phép toán Peek & isEmpty trên Stack</h2>
       <div class="slide-body">
         <pre class="code-block"><span class="code-comment">// Xem phần tử đỉnh mà không xóa</span>
 <span class="code-type">string</span> peek() {
@@ -483,9 +515,17 @@ push(<span class="code-string">"PN003"</span>);</pre>
       </div>
     </div>
 
+    <div class="slide">
+      <h2 class="slide-h2">17. Mô phỏng: Push và Pop trên ngăn xếp</h2>
+      <div class="slide-body">
+        <p>Bấm <b>Push</b> nhiều lần rồi <b>Pop</b>: phần tử vào <b>sau cùng</b> luôn được lấy ra <b>đầu tiên</b> (LIFO).</p>
+        <div class="viz" data-algo="stack" data-array="12 25" data-cap="6"></div>
+      </div>
+    </div>
+
     <!-- Slide 16 -->
     <div class="slide">
-      <h2 class="slide-h2">16. Khái niệm Hàng đợi – Queue</h2>
+      <h2 class="slide-h2">18. Khái niệm Hàng đợi – Queue</h2>
       <div class="slide-body">
         <p>Queue hoạt động theo nguyên tắc: <strong>FIFO (First In, First Out)</strong> – Vào trước, Ra trước.</p>
         <div class="visual-container">
@@ -502,7 +542,7 @@ push(<span class="code-string">"PN003"</span>);</pre>
 
     <!-- Slide 17 -->
     <div class="slide">
-      <h2 class="slide-h2">17. Biểu diễn Queue bằng mảng</h2>
+      <h2 class="slide-h2">19. Biểu diễn Queue bằng mảng</h2>
       <div class="slide-body">
         <pre class="code-block"><span class="code-type">string</span> queue[100];
 <span class="code-type">int</span> front = 0;
@@ -516,7 +556,7 @@ push(<span class="code-string">"PN003"</span>);</pre>
 
     <!-- Slide 18 -->
     <div class="slide">
-      <h2 class="slide-h2">18. Thao tác Enqueue (Thêm vào Queue)</h2>
+      <h2 class="slide-h2">20. Thao tác Enqueue (Thêm vào Queue)</h2>
       <div class="slide-body">
         <p>Thêm phần tử mới vào cuối hàng đợi (tăng <code>rear</code>):</p>
         <pre class="code-block"><span class="code-type">void</span> enqueue(<span class="code-type">string</span> ma) {
@@ -528,7 +568,7 @@ push(<span class="code-string">"PN003"</span>);</pre>
 
     <!-- Slide 19 -->
     <div class="slide">
-      <h2 class="slide-h2">19. Thao tác Dequeue (Lấy ra khỏi Queue)</h2>
+      <h2 class="slide-h2">21. Thao tác Dequeue (Lấy ra khỏi Queue)</h2>
       <div class="slide-body">
         <p>Lấy phần tử đầu hàng ra khỏi Queue (tăng <code>front</code>):</p>
         <pre class="code-block"><span class="code-type">string</span> dequeue() {
@@ -539,9 +579,17 @@ push(<span class="code-string">"PN003"</span>);</pre>
       </div>
     </div>
 
+    <div class="slide">
+      <h2 class="slide-h2">22. Mô phỏng: Enqueue và Dequeue trên hàng đợi</h2>
+      <div class="slide-body">
+        <p>Thử <b>Dequeue</b> vài lần rồi <b>Enqueue</b> đến khi rear = MAX - 1: đầu mảng còn trống nhưng hàng đợi báo đầy → <b>tràn giả</b>.</p>
+        <div class="viz" data-algo="queue" data-array="14 27 33" data-cap="7"></div>
+      </div>
+    </div>
+
     <!-- Slide 20 -->
     <div class="slide">
-      <h2 class="slide-h2">20. Vấn đề bộ nhớ của Queue tuyến tính</h2>
+      <h2 class="slide-h2">23. Vấn đề bộ nhớ của Queue tuyến tính</h2>
       <div class="slide-body">
         <p>Sau nhiều lần thực hiện <code>dequeue()</code>, biến <code>front</code> sẽ dịch chuyển dần về phía cuối mảng.</p>
         <p>👉 Dẫn đến tình trạng các ô đầu mảng bị bỏ trống nhưng không thể tái sử dụng ( Queue tràn giả ). Giải pháp nâng cao là sử dụng <strong>Hàng đợi vòng (Circular Queue)</strong>.</p>
@@ -550,7 +598,7 @@ push(<span class="code-string">"PN003"</span>);</pre>
 
     <!-- Slide 21 -->
     <div class="slide">
-      <h2 class="slide-h2">21. Khái niệm Cây nhị phân (Binary Tree)</h2>
+      <h2 class="slide-h2">24. Khái niệm Cây nhị phân (Binary Tree)</h2>
       <div class="slide-body">
         <p>Cây nhị phân là cấu trúc dữ liệu dạng cây trong đó mỗi nút có <strong>tối đa 2 nút con</strong> (Con trái và Con phải).</p>
         <pre class="code-block" style="text-align: center;">
@@ -563,7 +611,7 @@ push(<span class="code-string">"PN003"</span>);</pre>
 
     <!-- Slide 22 -->
     <div class="slide">
-      <h2 class="slide-h2">22. Cây nhị phân tìm kiếm (BST)</h2>
+      <h2 class="slide-h2">25. Cây nhị phân tìm kiếm (BST)</h2>
       <div class="slide-body">
         <p>Cây nhị phân tìm kiếm (BST) là cây nhị phân thỏa mãn điều kiện:</p>
         <ul>
@@ -583,13 +631,311 @@ push(<span class="code-string">"PN003"</span>);</pre>
 
     <!-- Slide 23 -->
     <div class="slide">
-      <h2 class="slide-h2">23. Ứng dụng BST trong quản lý</h2>
+      <h2 class="slide-h2">26. Ứng dụng BST trong quản lý</h2>
       <div class="slide-body">
         <p>Tổ chức mã phạm nhân dạng số trên BST giúp tối ưu hóa thời gian tìm kiếm:</p>
         <p>Độ phức tạp trung bình khi tìm kiếm trên BST là <strong>O(log n)</strong>, nhanh hơn nhiều so với tìm kiếm tuần tự trên mảng <strong>O(n)</strong>.</p>
       </div>
     </div>
 
+    <div class="slide">
+      <h2 class="slide-h2">27. Bài tập chương 2</h2>
+      <div class="slide-body">
+        <p>Các bài tập lập trình dưới đây được ra theo <b>dạng đề thi</b>. Mỗi câu có phần gợi ý lời giải (bấm để mở) dùng để đối chiếu sau khi học viên tự làm.</p>
+        <ul>
+          <li><b>Câu 1:</b> Mảng một chiều – nhập, xuất, tính tổng, đếm.</li>
+          <li><b>Câu 2:</b> Danh sách đặc – chèn và xóa phần tử.</li>
+          <li><b>Câu 3:</b> Ngăn xếp cài đặt bằng mảng – quản lý hồ sơ vụ việc.</li>
+          <li><b>Câu 4:</b> Hàng đợi cài đặt bằng mảng – quản lý công dân đến làm thủ tục.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide">
+      <h2 class="slide-h2">28. Bài tập – Câu 1 (Mảng một chiều)</h2>
+      <div class="slide-body">
+        <div class="exam">
+          <p class="exam-q"><strong>Câu 1.</strong> (5 điểm) Sử dụng ngôn ngữ lập trình C++ viết chương trình khai báo sử dụng một mảng một chiều, kích thước mảng tối đa là 200 phần tử nguyên. Hãy thực hiện các yêu cầu sau:</p>
+          <ol class="exam-parts" type="a"><li>Viết hàm nhập và hàm xuất ra màn hình giá trị các phần tử của mảng.</li><li>Viết hàm tính tổng các phần tử của mảng là số chẵn và chia hết cho 5.</li><li>Viết hàm đếm số phần tử của mảng có giá trị lớn hơn trung bình cộng các phần tử trong mảng.</li><li>Viết hàm main() thực hiện các chức năng sau:<ul class="dash"><li>Nhập vào số phần tử n của mảng (n là số nguyên dương được nhập từ bàn phím).</li><li>In ra màn hình giá trị các phần tử của mảng sau khi nhập.</li><li>In ra màn hình tổng các phần tử của mảng là số chẵn và chia hết cho 5.</li><li>In ra màn hình số phần tử lớn hơn trung bình cộng.</li></ul></li></ol>
+        </div>
+        <details class="sol"><summary>Xem gợi ý lời giải</summary><pre class="code-block"><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+#define MAX 200
+
+// a. Nhập và xuất mảng
+void nhapMang(int a[], int n) {
+    for (int i = 0; i &lt; n; i++) {
+        cout &lt;&lt; "a[" &lt;&lt; i &lt;&lt; "] = ";
+        cin &gt;&gt; a[i];
+    }
+}
+void xuatMang(int a[], int n) {
+    for (int i = 0; i &lt; n; i++) cout &lt;&lt; a[i] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+}
+
+// b. Tổng các phần tử là số chẵn và chia hết cho 5
+int tongChanChia5(int a[], int n) {
+    int s = 0;
+    for (int i = 0; i &lt; n; i++)
+        if (a[i] % 2 == 0 &amp;&amp; a[i] % 5 == 0) s += a[i];
+    return s;
+}
+
+// c. Đếm số phần tử lớn hơn trung bình cộng của mảng
+int demLonHonTB(int a[], int n) {
+    float tb = 0;
+    for (int i = 0; i &lt; n; i++) tb += a[i];
+    tb = tb / n;
+    int dem = 0;
+    for (int i = 0; i &lt; n; i++)
+        if (a[i] &gt; tb) dem++;
+    return dem;
+}
+
+// d. Hàm main
+int main() {
+    int a[MAX], n;
+    do {
+        cout &lt;&lt; "Nhap so phan tu n (1.." &lt;&lt; MAX &lt;&lt; "): ";
+        cin &gt;&gt; n;
+    } while (n &lt;= 0 || n &gt; MAX);
+    nhapMang(a, n);
+    cout &lt;&lt; "Mang vua nhap: ";
+    xuatMang(a, n);
+    cout &lt;&lt; "Tong cac phan tu chan va chia het cho 5: " &lt;&lt; tongChanChia5(a, n) &lt;&lt; endl;
+    cout &lt;&lt; "So phan tu lon hon trung binh cong: " &lt;&lt; demLonHonTB(a, n) &lt;&lt; endl;
+    return 0;
+}</code></pre></details>
+      </div>
+    </div>
+    <div class="slide">
+      <h2 class="slide-h2">29. Bài tập – Câu 2 (Danh sách đặc: chèn, xóa)</h2>
+      <div class="slide-body">
+        <div class="exam">
+          <p class="exam-q"><strong>Câu 2.</strong> (5 điểm) Sử dụng ngôn ngữ lập trình C++ cài đặt danh sách đặc bằng mảng một chiều, kích thước tối đa là 100 phần tử nguyên. Hãy thực hiện các yêu cầu sau:</p>
+          <ol class="exam-parts" type="a"><li>Viết hàm nhập và hàm xuất ra màn hình các phần tử của danh sách.</li><li>Viết hàm chèn một phần tử có giá trị x vào vị trí k của danh sách (0 ≤ k ≤ n).</li><li>Viết hàm xóa phần tử tại vị trí k của danh sách (0 ≤ k ≤ n - 1).</li><li>Viết hàm main() thực hiện các chức năng sau:<ul class="dash"><li>Nhập vào số phần tử n và giá trị các phần tử của danh sách.</li><li>In ra màn hình danh sách sau khi nhập.</li><li>Nhập x, k; chèn x vào vị trí k và in danh sách sau khi chèn.</li><li>Nhập k; xóa phần tử tại vị trí k và in danh sách sau khi xóa.</li></ul></li></ol>
+        </div>
+        <details class="sol"><summary>Xem gợi ý lời giải</summary><pre class="code-block"><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+#define MAX 100
+
+// a. Nhập và xuất danh sách
+void nhapDS(int a[], int n) {
+    for (int i = 0; i &lt; n; i++) {
+        cout &lt;&lt; "a[" &lt;&lt; i &lt;&lt; "] = ";
+        cin &gt;&gt; a[i];
+    }
+}
+void xuatDS(int a[], int n) {
+    for (int i = 0; i &lt; n; i++) cout &lt;&lt; a[i] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+}
+
+// b. Chèn x vào vị trí k (0 &lt;= k &lt;= n)
+bool chen(int a[], int &amp;n, int x, int k) {
+    if (n &gt;= MAX || k &lt; 0 || k &gt; n) return false;
+    for (int i = n; i &gt; k; i--)
+        a[i] = a[i - 1];          // dịch phải
+    a[k] = x;
+    n++;
+    return true;
+}
+
+// c. Xóa phần tử tại vị trí k (0 &lt;= k &lt;= n-1)
+bool xoa(int a[], int &amp;n, int k) {
+    if (k &lt; 0 || k &gt;= n) return false;
+    for (int i = k; i &lt; n - 1; i++)
+        a[i] = a[i + 1];          // dịch trái
+    n--;
+    return true;
+}
+
+// d. Hàm main
+int main() {
+    int a[MAX], n, x, k;
+    do {
+        cout &lt;&lt; "Nhap so phan tu n (1.." &lt;&lt; MAX - 1 &lt;&lt; "): ";
+        cin &gt;&gt; n;
+    } while (n &lt;= 0 || n &gt;= MAX);
+    nhapDS(a, n);
+    cout &lt;&lt; "Danh sach vua nhap: ";
+    xuatDS(a, n);
+
+    cout &lt;&lt; "Nhap gia tri x va vi tri k can chen: ";
+    cin &gt;&gt; x &gt;&gt; k;
+    if (chen(a, n, x, k)) { cout &lt;&lt; "Sau khi chen: "; xuatDS(a, n); }
+    else cout &lt;&lt; "Vi tri khong hop le hoac danh sach day" &lt;&lt; endl;
+
+    cout &lt;&lt; "Nhap vi tri k can xoa: ";
+    cin &gt;&gt; k;
+    if (xoa(a, n, k)) { cout &lt;&lt; "Sau khi xoa: "; xuatDS(a, n); }
+    else cout &lt;&lt; "Vi tri khong hop le" &lt;&lt; endl;
+    return 0;
+}</code></pre></details>
+      </div>
+    </div>
+    <div class="slide">
+      <h2 class="slide-h2">30. Bài tập – Câu 3 (Ngăn xếp: quản lý hồ sơ vụ việc)</h2>
+      <div class="slide-body">
+        <div class="exam">
+          <p class="exam-q"><strong>Câu 3.</strong> (5 điểm) Sử dụng ngôn ngữ lập trình C++ cài đặt ngăn xếp bằng mảng để quản lý hồ sơ vụ việc được mô tả bằng các trường thông tin: Mã hồ sơ (int), Tên vụ việc (char[200]), Địa bàn (char[300]), Số tiền thiệt hại (float).</p>
+          <ol class="exam-parts" type="a"><li>Khai báo ngăn xếp với kiểu dữ liệu trên. Viết các hàm khởi tạo ngăn xếp rỗng, kiểm tra ngăn xếp rỗng.</li><li>Viết các hàm nhập dữ liệu cho ngăn xếp, hiển thị toàn bộ phần tử có trong ngăn xếp. (Việc nhập dừng khi Mã hồ sơ = 0).</li><li>Viết hàm hiển thị thông tin hồ sơ có địa bàn ở “Tu Son”.</li><li>Viết hàm main() thực hiện các chức năng sau:<ul class="dash"><li>Nhập dữ liệu cho ngăn xếp.</li><li>Hiển thị toàn bộ các phần tử có trong ngăn xếp.</li><li>Hiển thị thông tin hồ sơ có địa bàn ở “Tu Son”.</li></ul></li></ol>
+        </div>
+        <details class="sol"><summary>Xem gợi ý lời giải</summary><pre class="code-block"><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+#define MAX 100
+
+// a. Khai báo ngăn xếp
+struct HoSo {
+    int ma;
+    char tenVuViec[200];
+    char diaBan[300];
+    float thietHai;
+};
+struct Stack {
+    HoSo a[MAX];
+    int top;
+};
+
+void khoiTao(Stack &amp;s) { s.top = -1; }
+bool isEmpty(Stack s)  { return s.top == -1; }
+bool isFull(Stack s)   { return s.top == MAX - 1; }
+
+void push(Stack &amp;s, HoSo x) {
+    if (isFull(s)) { cout &lt;&lt; "Ngan xep day!" &lt;&lt; endl; return; }
+    s.top++;
+    s.a[s.top] = x;
+}
+
+// b. Nhập dữ liệu (dừng khi Mã hồ sơ = 0) và hiển thị
+void nhapStack(Stack &amp;s) {
+    HoSo x;
+    while (true) {
+        cout &lt;&lt; "Ma ho so (0 de dung): ";
+        cin &gt;&gt; x.ma;
+        if (x.ma == 0) break;
+        cin.ignore();
+        cout &lt;&lt; "Ten vu viec: ";        cin.getline(x.tenVuViec, 200);
+        cout &lt;&lt; "Dia ban: ";            cin.getline(x.diaBan, 300);
+        cout &lt;&lt; "So tien thiet hai: ";  cin &gt;&gt; x.thietHai;
+        push(s, x);
+    }
+}
+
+void hienThi1(HoSo x) {
+    cout &lt;&lt; x.ma &lt;&lt; " | " &lt;&lt; x.tenVuViec &lt;&lt; " | " &lt;&lt; x.diaBan &lt;&lt; " | " &lt;&lt; x.thietHai &lt;&lt; endl;
+}
+
+// Hiển thị từ đỉnh xuống đáy (không làm mất dữ liệu)
+void hienThiStack(Stack s) {
+    if (isEmpty(s)) { cout &lt;&lt; "Ngan xep rong" &lt;&lt; endl; return; }
+    for (int i = s.top; i &gt;= 0; i--) hienThi1(s.a[i]);
+}
+
+// c. Hiển thị hồ sơ có địa bàn ở "Tu Son"
+void hienThiTuSon(Stack s) {
+    bool co = false;
+    for (int i = s.top; i &gt;= 0; i--)
+        if (strcmp(s.a[i].diaBan, "Tu Son") == 0) { hienThi1(s.a[i]); co = true; }
+    if (!co) cout &lt;&lt; "Khong co ho so nao o Tu Son" &lt;&lt; endl;
+}
+
+// d. Hàm main
+int main() {
+    Stack s;
+    khoiTao(s);
+    cout &lt;&lt; fixed &lt;&lt; setprecision(0);
+    nhapStack(s);
+    cout &lt;&lt; "\n--- Cac ho so trong ngan xep (tu dinh xuong day) ---\n";
+    hienThiStack(s);
+    cout &lt;&lt; "\n--- Ho so co dia ban o Tu Son ---\n";
+    hienThiTuSon(s);
+    return 0;
+}</code></pre></details>
+      </div>
+    </div>
+    <div class="slide">
+      <h2 class="slide-h2">31. Bài tập – Câu 4 (Hàng đợi: quản lý công dân làm thủ tục)</h2>
+      <div class="slide-body">
+        <div class="exam">
+          <p class="exam-q"><strong>Câu 4.</strong> (5 điểm) Sử dụng ngôn ngữ lập trình C++ cài đặt hàng đợi bằng mảng để quản lý công dân đến làm thủ tục cấp căn cước được mô tả bằng các trường thông tin: Số thứ tự (int), Họ tên (char[100]), Quê quán (char[200]), Năm sinh (int).</p>
+          <ol class="exam-parts" type="a"><li>Khai báo hàng đợi với kiểu dữ liệu trên. Viết các hàm khởi tạo hàng đợi rỗng, kiểm tra hàng đợi rỗng.</li><li>Viết các hàm nhập dữ liệu cho hàng đợi, hiển thị toàn bộ phần tử có trong hàng đợi. (Việc nhập dừng khi Số thứ tự = -1).</li><li>Viết hàm hiển thị thông tin công dân có quê quán ở “Gia Binh”.</li><li>Viết hàm main() thực hiện các chức năng sau:<ul class="dash"><li>Nhập dữ liệu cho hàng đợi.</li><li>Hiển thị toàn bộ các phần tử có trong hàng đợi.</li><li>Hiển thị thông tin công dân có quê quán ở “Gia Binh”.</li></ul></li></ol>
+        </div>
+        <details class="sol"><summary>Xem gợi ý lời giải</summary><pre class="code-block"><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+#define MAX 100
+
+// a. Khai báo hàng đợi
+struct CongDan {
+    int stt;
+    char hoTen[100];
+    char queQuan[200];
+    int namSinh;
+};
+struct Queue {
+    CongDan a[MAX];
+    int front, rear;
+};
+
+void khoiTao(Queue &amp;q) { q.front = 0; q.rear = -1; }
+bool isEmpty(Queue q)  { return q.front &gt; q.rear; }
+bool isFull(Queue q)   { return q.rear == MAX - 1; }
+
+void enqueue(Queue &amp;q, CongDan x) {
+    if (isFull(q)) { cout &lt;&lt; "Hang doi day!" &lt;&lt; endl; return; }
+    q.rear++;
+    q.a[q.rear] = x;
+}
+
+// b. Nhập dữ liệu (dừng khi Số thứ tự = -1) và hiển thị
+void nhapQueue(Queue &amp;q) {
+    CongDan x;
+    while (true) {
+        cout &lt;&lt; "So thu tu (-1 de dung): ";
+        cin &gt;&gt; x.stt;
+        if (x.stt == -1) break;
+        cin.ignore();
+        cout &lt;&lt; "Ho ten: ";     cin.getline(x.hoTen, 100);
+        cout &lt;&lt; "Que quan: ";   cin.getline(x.queQuan, 200);
+        cout &lt;&lt; "Nam sinh: ";   cin &gt;&gt; x.namSinh;
+        enqueue(q, x);
+    }
+}
+
+void hienThi1(CongDan x) {
+    cout &lt;&lt; x.stt &lt;&lt; " | " &lt;&lt; x.hoTen &lt;&lt; " | " &lt;&lt; x.queQuan &lt;&lt; " | " &lt;&lt; x.namSinh &lt;&lt; endl;
+}
+
+// Hiển thị từ đầu (front) đến cuối (rear)
+void hienThiQueue(Queue q) {
+    if (isEmpty(q)) { cout &lt;&lt; "Hang doi rong" &lt;&lt; endl; return; }
+    for (int i = q.front; i &lt;= q.rear; i++) hienThi1(q.a[i]);
+}
+
+// c. Hiển thị công dân có quê quán ở "Gia Binh"
+void hienThiGiaBinh(Queue q) {
+    bool co = false;
+    for (int i = q.front; i &lt;= q.rear; i++)
+        if (strcmp(q.a[i].queQuan, "Gia Binh") == 0) { hienThi1(q.a[i]); co = true; }
+    if (!co) cout &lt;&lt; "Khong co cong dan nao que o Gia Binh" &lt;&lt; endl;
+}
+
+// d. Hàm main
+int main() {
+    Queue q;
+    khoiTao(q);
+    nhapQueue(q);
+    cout &lt;&lt; "\n--- Danh sach cong dan trong hang doi ---\n";
+    hienThiQueue(q);
+    cout &lt;&lt; "\n--- Cong dan que o Gia Binh ---\n";
+    hienThiGiaBinh(q);
+    return 0;
+}</code></pre></details>
+      </div>
+    </div>
   </div>
 
   <!-- Footer Navigation -->
@@ -599,7 +945,10 @@ push(<span class="code-string">"PN003"</span>);</pre>
   </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+<script src="assets/viz.js"></script>
 <script>
+  if (window.hljs) hljs.highlightAll();
   let currentSlide = 0;
   const slides = document.querySelectorAll('.slide');
   const slideCounter = document.getElementById('slideCounter');
@@ -628,6 +977,7 @@ push(<span class="code-string">"PN003"</span>);</pre>
 
   // Lắng nghe phím mũi tên để chuyển Slide
   document.addEventListener('keydown', (e) => {
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
     if (e.key === 'ArrowRight') changeSlide(1);
     if (e.key === 'ArrowLeft') changeSlide(-1);
   });
