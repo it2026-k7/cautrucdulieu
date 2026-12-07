@@ -2,6 +2,8 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="assets/viz.css" rel="stylesheet">
     <title>Cấu Trúc Dữ Liệu & Giải Thuật - Các Thuật Toán Cơ Bản</title>
     <style>
         @page {
@@ -188,22 +190,38 @@
             margin-top: 8px;
             font-size: 9.5pt;
         }
+
+        /* ===== Bài tập dạng đề thi ===== */
+        .exam { background: #fdfdfb; color: #111827; border-radius: 10px; padding: 18px 24px; margin-bottom: 14px;
+                font-family: 'Times New Roman', Times, serif; font-size: 1.12rem; line-height: 1.6;
+                border: 1px solid #e5e7eb; box-shadow: 0 4px 14px rgba(0,0,0,0.25); }
+        .exam p { margin-bottom: 8px; text-align: justify; }
+        .exam code { font-family: Consolas, monospace; font-size: 0.95em; background: #eef2ff; color: #1e3a8a; padding: 0 4px; border-radius: 4px; }
+        .exam ol.exam-parts { margin: 4px 0 10px 28px; }
+        .exam ol.exam-parts > li { margin-bottom: 4px; padding-left: 4px; }
+        .exam ul.dash { list-style: none; margin: 4px 0 0 18px; }
+        .exam ul.dash li { margin-bottom: 2px; }
+        .exam ul.dash li::before { content: "- "; }
+        details.sol { margin-top: 6px; }
+        details.sol summary { cursor: pointer; color: #38bdf8; font-weight: 600; padding: 6px 0; }
+        details.sol .code-block { margin-top: 6px; }
+        details.sol pre code.hljs { background: transparent; padding: 0; }
+
+        body { max-width: 1000px; margin: 0 auto; padding: 16px; background: #f8fafc; }
+        .home-link { display: inline-block; margin-bottom: 12px; color: #0369a1; font-weight: 700; text-decoration: none; }
+        .exam { box-shadow: none; border: 1px solid #cbd5e1; }
+        details.sol summary { color: #0369a1; }
+        .viz { font-size: 15px; }
+        .viz-note { font-size: 9.5pt; color: #475569; margin: 4px 0 10px; }
+        @media print { .viz, details.sol, .home-link { display: none; } }
     </style>
 </head>
 <body>
- <!-- Sidebar Navigation -->
-    <aside id="sidebar">
-        <div class="sidebar-header">
-            <a href="index.html" style="display:inline-block; margin-bottom:15px; color:#38bdf8; text-decoration:none; font-size:0.9rem; font-weight:bold;">&larr; Về Menu Chính</a>
-            </div>
-        <ul class="nav-list" id="navList">
-            <!-- Nav Items generated dynamically via JS -->
-        </ul>
-    </aside>
+    <a href="index.html" class="home-link">&larr; Về Menu Chính</a>
 
     <div class="header">
         <h1>CẤU TRÚC DỮ LIỆU & GIẢI THUẬT</h1>
-        <p>Tổng hợp các giải thuật tìm kiếm, tính toán và xử lý mảng cơ bản</p>
+        <p>Tổng hợp các giải thuật tìm kiếm, tính toán và xử lý mảng cơ bản – kèm mô phỏng từng bước</p>
     </div>
 
     <!-- 1. Tim so lon nhat -->
@@ -260,6 +278,7 @@
             <div class="highlight-res">Kết quả: Số lớn nhất = 10</div>
         </div>
 
+        <div class="viz" data-algo="max" data-array="5 8 2 10 6" data-code="off"></div>
         <h4>Mã nguồn C++</h4>
         <div class="code-block">#include &lt;iostream&gt;
 using namespace std;
@@ -327,6 +346,7 @@ int main() {
             <div class="highlight-res">Kết quả: Tìm thấy 20 tại vị trí index 3</div>
         </div>
 
+        <div class="viz" data-algo="linear" data-array="12 5 8 20 7" data-x="20" data-code="off"></div>
         <h4>Mã nguồn C++</h4>
         <div class="code-block">#include &lt;iostream&gt;
 using namespace std;
@@ -394,6 +414,7 @@ int main() {
             <div class="highlight-res">Kết quả: Tổng = 30</div>
         </div>
 
+        <div class="viz" data-algo="sum" data-array="2 4 6 8 10" data-code="off"></div>
         <h4>Mã nguồn C++</h4>
         <div class="code-block">#include &lt;iostream&gt;
 using namespace std;
@@ -463,6 +484,7 @@ int main() {
             <div class="highlight-res">Kết quả: Có 3 số chẵn</div>
         </div>
 
+        <div class="viz" data-algo="counteven" data-array="3 8 5 10 12 7" data-code="off"></div>
         <h4>Mã nguồn C++</h4>
         <div class="code-block">#include &lt;iostream&gt;
 using namespace std;
@@ -527,6 +549,7 @@ int main() {
             <div class="highlight-res">Kết quả: Min = 1, Max = 9</div>
         </div>
 
+        <div class="viz" data-algo="minmax" data-array="7 2 9 4 1 8" data-code="off"></div>
         <h4>Mã nguồn C++</h4>
         <div class="code-block">#include &lt;iostream&gt;
 using namespace std;
@@ -555,5 +578,120 @@ int main() {
 }</div>
     </div>
 
+    <div class="section-card">
+        <h2 class="section-title">Bài tập 1 – Lập trình cơ bản với mảng</h2>
+        <div class="exam">
+            <p class="exam-q"><strong>Câu 1.</strong> (5 điểm) Sử dụng ngôn ngữ lập trình C++ viết chương trình khai báo sử dụng một mảng một chiều, kích thước mảng tối đa là 180 phần tử nguyên. Hãy thực hiện các yêu cầu sau:</p>
+            <ol class="exam-parts" type="a"><li>Viết hàm nhập và hàm xuất ra màn hình giá trị các phần tử của mảng.</li><li>Viết hàm tính trung bình cộng các phần tử dương của mảng.</li><li>Viết hàm tìm giá trị lớn nhất của mảng và vị trí xuất hiện đầu tiên của nó.</li><li>Viết hàm main() thực hiện các chức năng sau:<ul class="dash"><li>Nhập vào số phần tử n của mảng (n là số nguyên dương được nhập từ bàn phím).</li><li>In ra màn hình giá trị các phần tử của mảng sau khi nhập.</li><li>In ra màn hình trung bình cộng các phần tử dương.</li><li>In ra màn hình giá trị lớn nhất và vị trí xuất hiện đầu tiên của nó.</li></ul></li></ol>
+        </div>
+        <details class="sol"><summary>Xem gợi ý lời giải</summary><div class="code-block">#include &lt;iostream&gt;
+using namespace std;
+#define MAX 180
+
+// a. Nhập và xuất mảng
+void nhapMang(int a[], int n) {
+    for (int i = 0; i &lt; n; i++) {
+        cout &lt;&lt; "a[" &lt;&lt; i &lt;&lt; "] = ";
+        cin &gt;&gt; a[i];
+    }
+}
+void xuatMang(int a[], int n) {
+    for (int i = 0; i &lt; n; i++) cout &lt;&lt; a[i] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+}
+
+// b. Trung bình cộng các phần tử dương (không có trả về 0)
+float tbDuong(int a[], int n) {
+    int tong = 0, dem = 0;
+    for (int i = 0; i &lt; n; i++)
+        if (a[i] &gt; 0) { tong += a[i]; dem++; }
+    if (dem == 0) return 0;
+    return (float)tong / dem;
+}
+
+// c. Tìm giá trị lớn nhất và vị trí xuất hiện đầu tiên
+int viTriMax(int a[], int n) {
+    int vt = 0;
+    for (int i = 1; i &lt; n; i++)
+        if (a[i] &gt; a[vt]) vt = i;
+    return vt;
+}
+
+// d. Hàm main
+int main() {
+    int a[MAX], n;
+    do {
+        cout &lt;&lt; "Nhap so phan tu n (1.." &lt;&lt; MAX &lt;&lt; "): ";
+        cin &gt;&gt; n;
+    } while (n &lt;= 0 || n &gt; MAX);
+    nhapMang(a, n);
+    cout &lt;&lt; "Mang vua nhap: ";
+    xuatMang(a, n);
+    cout &lt;&lt; "Trung binh cong cac phan tu duong: " &lt;&lt; tbDuong(a, n) &lt;&lt; endl;
+    int vt = viTriMax(a, n);
+    cout &lt;&lt; "Gia tri lon nhat: " &lt;&lt; a[vt] &lt;&lt; " tai vi tri " &lt;&lt; vt &lt;&lt; endl;
+    return 0;
+}</div></details>
+    </div>
+
+    <div class="section-card">
+        <h2 class="section-title">Bài tập 2 – Lập trình cơ bản với mảng</h2>
+        <div class="exam">
+            <p class="exam-q"><strong>Câu 2.</strong> (5 điểm) Sử dụng ngôn ngữ lập trình C++ viết chương trình khai báo sử dụng một mảng một chiều, kích thước mảng tối đa là 120 phần tử nguyên. Hãy thực hiện các yêu cầu sau:</p>
+            <ol class="exam-parts" type="a"><li>Viết hàm nhập và hàm xuất ra màn hình giá trị các phần tử của mảng.</li><li>Viết hàm tính tổng các phần tử nằm ở vị trí chẵn (chỉ số 0, 2, 4, …) của mảng.</li><li>Viết hàm đếm số phần tử của mảng là số nguyên tố.</li><li>Viết hàm main() thực hiện các chức năng sau:<ul class="dash"><li>Nhập vào số phần tử n của mảng (n là số nguyên dương được nhập từ bàn phím).</li><li>In ra màn hình giá trị các phần tử của mảng sau khi nhập.</li><li>In ra màn hình tổng các phần tử ở vị trí chẵn.</li><li>In ra màn hình số phần tử là số nguyên tố.</li></ul></li></ol>
+        </div>
+        <details class="sol"><summary>Xem gợi ý lời giải</summary><div class="code-block">#include &lt;iostream&gt;
+using namespace std;
+#define MAX 120
+
+// a. Nhập và xuất mảng
+void nhapMang(int a[], int n) {
+    for (int i = 0; i &lt; n; i++) {
+        cout &lt;&lt; "a[" &lt;&lt; i &lt;&lt; "] = ";
+        cin &gt;&gt; a[i];
+    }
+}
+void xuatMang(int a[], int n) {
+    for (int i = 0; i &lt; n; i++) cout &lt;&lt; a[i] &lt;&lt; " ";
+    cout &lt;&lt; endl;
+}
+
+// b. Tổng các phần tử ở vị trí (chỉ số) chẵn
+int tongViTriChan(int a[], int n) {
+    int s = 0;
+    for (int i = 0; i &lt; n; i += 2) s += a[i];
+    return s;
+}
+
+// c. Đếm số phần tử là số nguyên tố
+bool laNguyenTo(int x) {
+    if (x &lt; 2) return false;
+    for (int d = 2; d * d &lt;= x; d++)
+        if (x % d == 0) return false;
+    return true;
+}
+int demNguyenTo(int a[], int n) {
+    int dem = 0;
+    for (int i = 0; i &lt; n; i++)
+        if (laNguyenTo(a[i])) dem++;
+    return dem;
+}
+
+// d. Hàm main
+int main() {
+    int a[MAX], n;
+    do {
+        cout &lt;&lt; "Nhap so phan tu n (1.." &lt;&lt; MAX &lt;&lt; "): ";
+        cin &gt;&gt; n;
+    } while (n &lt;= 0 || n &gt; MAX);
+    nhapMang(a, n);
+    cout &lt;&lt; "Mang vua nhap: ";
+    xuatMang(a, n);
+    cout &lt;&lt; "Tong cac phan tu o vi tri chan: " &lt;&lt; tongViTriChan(a, n) &lt;&lt; endl;
+    cout &lt;&lt; "So phan tu la so nguyen to: " &lt;&lt; demNguyenTo(a, n) &lt;&lt; endl;
+    return 0;
+}</div></details>
+    </div>
+<script src="assets/viz.js"></script>
 </body>
 </html>
